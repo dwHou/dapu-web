@@ -1,8 +1,0 @@
----
-interface Props { command: string; label?: string; }
-const { command, label = '终端' } = Astro.props;
----
-<div class="command-block" data-command>
-  <div class="command-toolbar"><span>{label}</span><span class="copy-controls"><span data-copy-status role="status" aria-live="polite"></span><button type="button" data-copy aria-label={`复制${label}命令`}>复制 <span aria-hidden="true">⧉</span></button></span></div>
-  <pre><code>{command}</code></pre>
-</div>

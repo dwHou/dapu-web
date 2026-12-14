@@ -33,3 +33,15 @@
 独立 Git 仓库已迁到 `/Applications/Programming/code/dapu-web`，不再位于核心仓库。完整源码已保存为本地 Git 提交。GitHub 远端已创建，但本次未能推送：HTTPS 终端没有可用的凭据，现有 SSH 连接的主机身份校验未通过。未修改主机信任或降低校验。
 
 可以在已登录的 GitHub Desktop 中添加该本地仓库并 Push origin，随后按 README 在 dapu-web 仓库把 Pages Source 设为 GitHub Actions，即可在 main 推送时自动发布。当前没有观察到线上部署成功，不将预期 Pages 地址标为已上线。
+
+## Product narrative and localization update — 2026-12-14
+
+English is now the default and Simplified Chinese is complete under /zh/. Shared templates generate five product pages per language, plus the English 404 page. The story focuses on developer problems, architectural decisions, code comprehension and current CLI capabilities. The original artwork is unchanged and secondary; game terminology is confined to the optional brand explanation.
+
+Validation: 10 Node tests passed; complete-locale prebuild validation passed; 11 static pages generated. Browser acceptance passed 50 locale/viewport/page combinations at 1440, 1024, 768, 390 and 320 pixels, with 38 internal targets, correct lang/canonical/hreflang/x-default, page/fragment-preserving switching, localized clipboard feedback, keyboard preview, optional artwork and no-JS navigation. No page overflow, browser console, resource or CSP errors were observed. Desktop and mobile screenshots were inspected.
+
+Locale extension requires a registry entry and a complete JSON file, not copied page templates. A third-locale fixture verifies route generation; it is not a published translation. Translation completeness checks structure and nonempty values, not linguistic quality. English and Chinese content was reviewed; five or six languages have not been claimed as delivered.
+
+Security: locale/page selection is allowlisted, registry paths are validated, translation fields are checked before build and escaped by Astro, and fragment updates stay on the generated same-origin targets. No dependencies, external translation requests, user storage, authentication, secrets, logging or privileged access were added. Existing deployment permissions and CSP remain unchanged. Configuration/routing tests and the browser checks cover the new trust boundary; server/native/IPC safeguards remain outside the static app's scope.
+
+The unchanged lockfile retains the prior audited dependency set. Current features remain distinct from the long-term goal of generating courses broadly across repositories; no fixed onboarding time or measured learning gain is promised. References are linked in the homepage and documented in docs/LOCALIZATION.md.

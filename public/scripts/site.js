@@ -44,9 +44,22 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(text);
-      status.textContent = '命令已复制';
+      status.textContent = button.dataset.copySuccess || '';
     } catch {
-      status.textContent = '请选中下方命令手动复制';
+      status.textContent = button.dataset.copyFailed || '';
     }
   });
 }
+
+// Each target is a statically generated same-origin counterpart of this page.
+function updateLanguageFragments() {
+  for (const link of document.querySelectorAll('[data-language-switch]')) {
+    if (!(link instanceof HTMLAnchorElement)) continue;
+    const target = new URL(link.href, window.location.href);
+    if (target.origin !== window.location.origin) continue;
+    target.hash = window.location.hash;
+    link.href = target.href;
+  }
+}
+updateLanguageFragments();
+window.addEventListener('hashchange', updateLanguageFragments);

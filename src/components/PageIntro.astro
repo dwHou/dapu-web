@@ -1,0 +1,14 @@
+---
+import { messages, type Page } from '../i18n';
+import { localizedPath } from '../i18n/locales.mjs';
+interface Props { locale: string; page: Exclude<Page, 'home'>; eyebrow: string; title: string; accent: string; lead: string; }
+const { locale, page, eyebrow, title, accent, lead } = Astro.props;
+const t = messages(locale);
+const href = (id: Page) => localizedPath(locale, id, import.meta.env.BASE_URL);
+const labels = { learn: t.common.nav[1], docs: t.common.nav[2], community: t.common.nav[3], avatar: 'AvatarForever' };
+---
+<section class="page-hero section-grid"><div class="container">
+  <div class="breadcrumb"><a href={href('home')}>{t.common.home}</a><span>/</span>{page === 'avatar' && <><a href={href('learn')}>{t.common.nav[1]}</a><span>/</span></>}<span>{labels[page]}</span></div>
+  <p class="eyebrow section-kicker">{eyebrow}</p><h1>{title}<br /><em>{accent}</em></h1><p class="page-lead">{lead}</p>
+  <slot />
+</div></section>

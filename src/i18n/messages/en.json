@@ -1,0 +1,513 @@
+{
+  "common": {
+    "siteTitle": "Dapu — Understand a codebase by rebuilding it",
+    "siteDescription": "Turn a fixed repository snapshot into a step-by-step reconstruction course. Understand the sequence, design decisions and evidence behind a working system.",
+    "skip": "Skip to content",
+    "home": "Home",
+    "navLabel": "Main navigation",
+    "nav": [
+      "Product",
+      "Learn",
+      "Docs",
+      "Community"
+    ],
+    "language": "Language",
+    "github": "Explore on GitHub",
+    "footerTagline": "Build a mental model of the systems you work with.",
+    "footerCta": "Contribute to Dapu",
+    "builtOpen": "For developers who want to understand. Built in the open.",
+    "docs": "Documentation",
+    "participate": "Get involved",
+    "copy": "Copy",
+    "copied": "Command copied",
+    "copyFailed": "Select the command below to copy it manually",
+    "copyLabel": "Copy command:",
+    "terminal": "Terminal",
+    "notFoundTitle": "This page could not be found.",
+    "notFoundBody": "Continue with the product overview or the documentation.",
+    "backHome": "Back to the homepage"
+  },
+  "home": {
+    "eyebrow": "CODE COMPREHENSION, THROUGH CONSTRUCTION",
+    "status": "Early release · Local CLI · Reviewed plans",
+    "title": "Understand a codebase.",
+    "accent": "Build it up, step by step.",
+    "lead": "Dapu turns a fixed repository snapshot into a step-by-step reconstruction course. Start with a small, verifiable program, then follow the changes and design decisions that lead to the complete system.",
+    "primary": "Explore the walkthrough",
+    "secondary": "Get started",
+    "note": "Your repository. A fixed commit. A learning path you can inspect.",
+    "diagram": {
+      "label": "FROM REPOSITORY TO LEARNING PATH",
+      "source": "A fixed repository snapshot",
+      "plan": "A reviewed course plan",
+      "steps": [
+        "A minimal working program",
+        "A complete feature path",
+        "The full target project"
+      ],
+      "evidence": "Source references · Git diffs · Verification",
+      "caption": "Illustrative workflow · Courses are built and verified locally"
+    },
+    "bottom": "From reading files to understanding systems",
+    "scroll": "Why this matters",
+    "problem": {
+      "eyebrow": "THE UNDERSTANDING GAP",
+      "title": "More code. A harder system to understand.",
+      "paragraphs": [
+        "AI makes it easier to generate a large implementation before you have a mental model of it. A new job brings an unfamiliar codebase. An open-source project looks useful until you need to change it.",
+        "Explaining individual functions only gets you part of the way. You also need to see what to build first, what depends on it, and why the architecture takes the shape it does."
+      ],
+      "principles": [
+        {
+          "title": "Start with something you can check",
+          "body": "Find a small working path with an observable result, then add complexity deliberately."
+        },
+        {
+          "title": "Understand the order of decisions",
+          "body": "See when a new module, abstraction or dependency becomes necessary, and what problem it solves."
+        },
+        {
+          "title": "Connect the explanation to the source",
+          "body": "Inspect each step against a fixed snapshot, its code changes and its verification evidence."
+        }
+      ]
+    },
+    "demo": {
+      "eyebrow": "SEE THE METHOD",
+      "title": "Follow one feature as it takes shape.",
+      "body": "Choose a step to see its purpose, code and observable result. This small example illustrates how a course can be organized.",
+      "afterword": "Build context before adding more code.",
+      "link": "Explore the learning workflow"
+    },
+    "architecture": {
+      "eyebrow": "LEARN TO MAKE ARCHITECTURAL DECISIONS",
+      "title": "Knowing the syntax is only the beginning.",
+      "paragraphs": [
+        "An empty project asks different questions from a finished one. Where should the first boundary go? Which part can work on its own? When should duplication become an abstraction?",
+        "Dapu organizes a repository into a construction sequence so you can examine those decisions in context. The aim is to help you explain the system, modify it with intent, and practice building a related system yourself."
+      ]
+    },
+    "references": {
+      "eyebrow": "A PROVEN WAY TO TEACH, A NEW WAY TO SCALE IT",
+      "title": "Great tutorials show the construction process.",
+      "lead": "Some of the most useful programming resources make the development sequence visible. An expert chooses the starting point, introduces one idea at a time, and connects it to working code.",
+      "items": [
+        {
+          "title": "Crafting Interpreters",
+          "description": "Builds a programming language implementation in stages, making its design tangible."
+        },
+        {
+          "title": "Neural Networks: Zero to Hero",
+          "description": "Develops neural networks from first principles through hands-on implementation."
+        },
+        {
+          "title": "Build Your Own X",
+          "description": "Collects step-by-step guides for recreating real technologies from scratch."
+        }
+      ],
+      "visionTitle": "Bring that depth of learning to more repositories.",
+      "vision": "Designing and maintaining a good construction tutorial takes substantial expert work. AI creates an opportunity to help plan these learning paths at a much larger scale. Dapu combines AI-assisted planning with deterministic reconstruction and verification.",
+      "boundary": "Today, you review the plan before building a course. Our goal is to make this style of learning available for any repository, with a repeatable way to generate, review and verify courses."
+    },
+    "useCases": {
+      "eyebrow": "WHERE IT CAN HELP",
+      "title": "A clearer path into unfamiliar code.",
+      "items": [
+        {
+          "title": "Take over an existing project",
+          "body": "Use a reconstruction path to study the core flow and its dependencies before your first change. It can support onboarding and work on inherited or AI-generated code."
+        },
+        {
+          "title": "Learn from open-source systems",
+          "body": "Study how databases, early UI frameworks and agent systems fit together. Maintainers can publish a reviewed, versioned course as a guide for contributors. Redis and Vue are potential learning targets; courses still need planning and review."
+        },
+        {
+          "title": "Keep growing while coding with AI",
+          "body": "AI can take over implementation work that once provided everyday practice. Use reconstruction to keep practicing boundaries, implementation order and behavior checks, and build the judgment needed to own the result."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "WHAT YOU CAN USE TODAY",
+      "title": "A local workflow you can inspect.",
+      "lead": "Dapu currently provides a CLI and portable Git/Markdown courses. You choose the repository and keep control of the plan.",
+      "items": [
+        {
+          "title": "Pin the source",
+          "body": "Choose a local Git repository and a fixed target commit. Export source-backed evidence for planning."
+        },
+        {
+          "title": "Review the learning path",
+          "body": "Work with your own AI assistant or author the plan yourself. Review milestones, dependencies and temporary-code exit conditions."
+        },
+        {
+          "title": "Build a reconstruction course",
+          "body": "Create an independent teaching history with step snapshots, explanations, annotations and Git diffs."
+        },
+        {
+          "title": "Replay and verify",
+          "body": "Check the course independently and compare the final Git tree with the target. Read the course offline and inspect what was actually checked."
+        }
+      ],
+      "note": "Built-in analysis and syntax checks currently focus on Python. Git-tree reconstruction is language independent. The in-editor player is planned.",
+      "cta": "Read the quickstart"
+    },
+    "case": {
+      "eyebrow": "AN INDEPENDENT CASE STUDY",
+      "title": "What does this look like on a real project?",
+      "body": "The AvatarForever experiment organizes an audio-driven video project into 6 milestones and 21 steps, covering 127 tracked files. Its local reconstruction record is separate from unexecuted model inference and unassessed learning outcomes.",
+      "cta": "Read the AvatarForever case"
+    },
+    "brand": {
+      "title": "About the name and artwork",
+      "body": "Dapu (打谱) takes its name from studying a Go game record. It is a small nod to learning through reconstruction; using the product requires no knowledge of the game.",
+      "conceptAlt": "Original Dapu concept artwork connecting numbered changes to a code editor",
+      "conceptCaption": "Original concept artwork · Redis is an illustration, not a supplied course",
+      "replayAlt": "Original Dapu brand illustration showing a transition from tangled code to an ordered explanation",
+      "replayCaption": "Brand illustration · The editor shown is conceptual"
+    },
+    "closing": {
+      "eyebrow": "BUILD UNDERSTANDING THAT LASTS",
+      "title": "Generate code. Grow your understanding.",
+      "body": "Start with one repository. Learn the decisions behind it. Put that understanding to work in your next project.",
+      "primary": "Start with the documentation",
+      "secondary": "Help shape Dapu"
+    }
+  },
+  "preview": {
+    "eyebrow": "A FEATURE, STEP BY STEP",
+    "kind": "Interactive teaching example",
+    "course": "Record summary tool",
+    "fictional": "Fictional example",
+    "tablist": "Walkthrough steps",
+    "step": "Step",
+    "progress": "Walkthrough progress",
+    "progressNote": "From an input rule to a working flow.",
+    "why": "WHY THIS STEP",
+    "codeLabel": "Illustrative code",
+    "added": "What changes",
+    "result": "Observable result",
+    "question": "Think about it",
+    "disclaimer": "The code and output are simplified illustrations, not a generated course or a live execution report. Real courses are tied to a fixed commit, Git diffs and recorded checks.",
+    "noScript": "The first step is readable without JavaScript. Enable it to switch steps, or continue with the learning workflow below.",
+    "steps": [
+      {
+        "label": "Input rule",
+        "title": "Define a valid input first.",
+        "why": "This fictional tool summarizes records. Limit the requested count to 1–1000 before using it to read and process data.",
+        "output": "Input 3 → accepted\nInput 0 → rejected",
+        "question": "Why validate the request before opening a source file?"
+      },
+      {
+        "label": "Output path",
+        "title": "Give the result a predictable destination.",
+        "why": "Once the input is valid, define output naming and the priority of an explicitly requested path. This makes the planned behavior easy to trace.",
+        "output": "Default → summary_3.txt\nExplicit path → takes priority",
+        "question": "Which layer should choose the default output path?"
+      },
+      {
+        "label": "Working flow",
+        "title": "Connect a small, observable flow.",
+        "why": "Join input validation to output-path selection. A temporary entry point prints the plan before file processing is introduced.",
+        "output": "limit=3\noutput=summary_3.txt\nThis step only prints the plan.",
+        "question": "What does this small flow prove, and what still needs checking?"
+      },
+      {
+        "label": "Extend",
+        "title": "Introduce the remaining behavior in context.",
+        "why": "Add record reading, summarization and output. Each step restores a capability while keeping its source and expected behavior visible.",
+        "output": "Feature milestone → check the summary\nFinal reconstruction → compare the target Git tree",
+        "question": "Where would you make a change to support another input format?"
+      }
+    ]
+  },
+  "learn": {
+    "metaTitle": "Learning workflow — Dapu",
+    "metaDescription": "Explore how Dapu sequences a repository into a construction course, with a fictional walkthrough and an independent real-project case.",
+    "eyebrow": "LEARN THROUGH RECONSTRUCTION",
+    "title": "See the implementation",
+    "accent": "take shape.",
+    "lead": "Start with one concrete problem. Establish a small working flow, then introduce capabilities, dependencies and boundaries in context.",
+    "primary": "Explore the workflow",
+    "secondary": "Read a real-project case",
+    "routeEyebrow": "AN ILLUSTRATIVE LEARNING PATH",
+    "routeTitle": "A small tool, built in understandable stages.",
+    "routeBody": "This fictional record-summary tool explains how a course can be organized. Actual milestones and step counts depend on the target repository and the reviewed plan.",
+    "milestones": [
+      {
+        "title": "Establish a working skeleton",
+        "detail": "Input constraints → output path → temporary entry point",
+        "question": "What is the first result you can observe?",
+        "tag": "Start"
+      },
+      {
+        "title": "Connect the core feature",
+        "detail": "Read records → summarize content → write a report",
+        "question": "What responsibility belongs in each module?",
+        "tag": "Extend"
+      },
+      {
+        "title": "Handle real usage",
+        "detail": "Define failures, edge cases and behavioral checks",
+        "question": "Which inputs and failure modes remain uncovered?",
+        "tag": "Check"
+      },
+      {
+        "title": "Converge on the target",
+        "detail": "Remove temporary code and compare the complete tree",
+        "question": "How do you know the target has been reconstructed?",
+        "tag": "Verify"
+      }
+    ],
+    "notice": "For your own project, pin a target commit, export planning evidence, review a course plan, then build and verify it.",
+    "noticeLink": "Read the generic workflow",
+    "previewTitle": "Inspect a few steps.",
+    "previewBody": "A real course includes snapshots, source references, explanations and recorded checks. This web preview is a simplified introduction.",
+    "practiceTitle": "Turn a course into deliberate practice.",
+    "practice": [
+      {
+        "title": "Predict the change",
+        "body": "Read the goal and prerequisites. Try to predict the behavior that this step will make observable.",
+        "cta": "Understand the course files"
+      },
+      {
+        "title": "Inspect the diff",
+        "body": "Compare adjacent snapshots. Identify original source, temporary implementations and the point where each temporary part is removed.",
+        "cta": "Run the local workflow"
+      },
+      {
+        "title": "Apply the idea elsewhere",
+        "body": "Build something with a similar structure and a different requirement. Record what you can explain and implement independently.",
+        "cta": "Share learning feedback"
+      }
+    ]
+  },
+  "docs": {
+    "metaTitle": "Documentation and quickstart — Dapu",
+    "metaDescription": "Export repository evidence, review a learning plan, and build and verify a portable Dapu course using the local CLI.",
+    "eyebrow": "DOCUMENTATION",
+    "title": "Choose a repository.",
+    "accent": "Build a path to understanding.",
+    "lead": "Export evidence, review a plan, and reconstruct a fixed target in a separate teaching history. Courses can be read and verified offline.",
+    "tocLabel": "On this page",
+    "toc": [
+      "Quickstart",
+      "Course files",
+      "Verification",
+      "Source boundaries",
+      "Further reading"
+    ],
+    "quickstartTitle": "Create a course for your repository.",
+    "requirements": "You need Python 3.11 or newer and Git. The local core uses the Python standard library. Git-tree reconstruction is language independent; built-in symbol analysis and syntax checks currently focus on Python.",
+    "steps": [
+      {
+        "title": "1. Get Dapu",
+        "body": "Clone the project and check your local tools.",
+        "label": "Get the project"
+      },
+      {
+        "title": "2. Pin a target and export evidence",
+        "body": "Replace /path/to/project with your local target repository. Run this from the Dapu directory. HEAD resolves to a fixed commit and tree; you can also use a tag or commit ID.",
+        "label": "Export planning evidence"
+      },
+      {
+        "title": "3. Write and review the course plan",
+        "body": "Use the course format and build/evidence.json to author the plan. You can also work in your own signed-in Codex or Claude Code session, then review and save the result as build/plan.json. The plan describes milestones, step purpose, prerequisites and the exit conditions for temporary code.",
+        "label": "AI-assisted planning guide"
+      },
+      {
+        "title": "4. Build and verify independently",
+        "body": "Continue in the same terminal so the repo variable remains available. Use a new output directory for each course version; existing output is not overwritten. The target repository is a read-only input.",
+        "label": "Build and verify the course"
+      },
+      {
+        "title": "5. Read the course and inspect changes",
+        "body": "Open build/course/COURSE.md. Replace the example step ID below with an ID from your course to inspect its explanation, annotations and Git diff.",
+        "label": "Inspect a teaching step"
+      }
+    ],
+    "artifacts": {
+      "title": "What is in a course?",
+      "body": "Source snapshots and teaching material are stored separately. Copy the output directory to another machine to read and verify it offline.",
+      "headers": [
+        "File",
+        "Purpose"
+      ],
+      "rows": [
+        "The readable course, milestones, steps and check results.",
+        "A versioned manifest of snapshots, explanations, annotation anchors and evidence.",
+        "The validated teaching plan used to construct the course.",
+        "An independent bare Git repository containing the teaching history.",
+        "Evidence used to verify the fixed target commit and tree."
+      ],
+      "historyLabel": "Browse the teaching history",
+      "link": "Read the course format"
+    },
+    "verification": {
+      "title": "What does a successful check establish?",
+      "body": "Source reconstruction, runtime behavior and learning outcomes are separate questions. Each needs its own evidence.",
+      "headers": [
+        "Question",
+        "Evidence",
+        "Interpretation"
+      ],
+      "rows": [
+        [
+          "Source reconstruction",
+          "Independent replay, source references, temporary-code removal and final Git tree.",
+          "Use the course reconstruction report."
+        ],
+        [
+          "Runtime behavior",
+          "Specified milestone checks and their required environment.",
+          "Unexecuted checks remain marked as not run."
+        ],
+        [
+          "Understanding and independent construction",
+          "Explain design decisions and complete a related exercise with different requirements.",
+          "Collect a separate learner assessment."
+        ]
+      ],
+      "note": "A check ID in a plan does not load a module or execute a command. Case-specific checks require an explicitly supplied trusted local handler; absent handlers remain unexecuted."
+    },
+    "boundaries": {
+      "title": "Source and teaching boundaries",
+      "body": "The fixed target commit is the source of truth. Final-tree comparison includes tracked bytes, original comments, whitespace, line endings and Git file modes.",
+      "items": [
+        "The teaching sequence is designed for learning; it does not claim to recover the author's actual development order.",
+        "Teaching notes have stable identifiers anchored to a step, snapshot and source range, outside the target tree.",
+        "Temporary code records its purpose and exit conditions, then gives way to the original implementation.",
+        "Public commands do not run arbitrary target-repository scripts or commands embedded in a plan.",
+        "Local commands do not automatically upload code to an external model or store model-account credentials."
+      ]
+    },
+    "moreTitle": "Continue exploring",
+    "moreBody": "Review a plan, inspect a real case, or use another repository to practice the same method.",
+    "moreLinks": [
+      "Explore the fictional teaching walkthrough",
+      "Read the independent AvatarForever case",
+      "Course format and annotation reference",
+      "AI-assisted planning workflow",
+      "Read the generic core implementation",
+      "Report an issue or contribute"
+    ]
+  },
+  "community": {
+    "metaTitle": "Community and contributions — Dapu",
+    "metaDescription": "Help improve Dapu's course workflow, documentation and verification. Share specific learning feedback or suggest a repository to study.",
+    "eyebrow": "BUILT IN THE OPEN",
+    "title": "Help make complex code",
+    "accent": "easier to understand.",
+    "lead": "Dapu is early. We are building it with developers who want to study real systems, question design decisions and evaluate the learning process.",
+    "primary": "Contribute on GitHub",
+    "secondary": "Explore the learning workflow",
+    "cards": [
+      {
+        "title": "Bring a specific question",
+        "body": "Which step needs more context? What assumption is unclear? Include the course version, step ID and the behavior you expected.",
+        "cta": "Ask a question"
+      },
+      {
+        "title": "Improve the workflow",
+        "body": "Clarify documentation, reproduce a verification issue or improve course presentation. Start with a focused, reviewable change.",
+        "cta": "Browse issues"
+      },
+      {
+        "title": "Suggest a learning target",
+        "body": "Recommend a repository and explain the design problem you want to understand. A concrete learning goal is more useful than a repository link alone.",
+        "cta": "Suggest a repository"
+      }
+    ],
+    "note": "Discussion currently happens in GitHub Issues. Posting requires a GitHub account; this site has no account or code-upload service.",
+    "feedbackEyebrow": "EVALUATE THE LEARNING",
+    "feedbackTitle": "Help us find out what actually helps.",
+    "feedbackBody": "A correct reconstruction is a starting point. Can a learner explain each decision? Can they adapt the structure to a new requirement? Those questions need real use, observation and separate assessment.",
+    "feedbackBody2": "If you try a course, record where you get stuck, how your understanding changes, and what you can build independently afterward.",
+    "feedbackCta": "Share learning feedback"
+  },
+  "avatar": {
+    "metaTitle": "AvatarForever case study — Dapu",
+    "metaDescription": "A local reconstruction-course experiment with 6 milestones, 21 steps and 127 tracked files, with explicit verification and learning-assessment boundaries.",
+    "eyebrow": "INDEPENDENT CASE STUDY",
+    "title": "From an input rule",
+    "accent": "to a complete video pipeline.",
+    "lead": "AvatarForever is an independent course experiment. It starts with frame-count validation, develops the audio-driven video inference path, and converges on a fixed target tree.",
+    "primary": "Explore the course structure",
+    "secondary": "Use your own repository",
+    "tag": "Python · Independent case · avatar-v2",
+    "summary": "This summary describes a local course record from December 14, 2026. It illustrates how a real project can be organized for teaching. It is a case study, not a built-in target or an online course player.",
+    "stats": [
+      "Milestones",
+      "Teaching steps",
+      "Tracked target files"
+    ],
+    "statuses": [
+      [
+        "Local replay and final-tree comparison",
+        "Recorded as passed"
+      ],
+      [
+        "Real CUDA inference",
+        "Not run"
+      ],
+      [
+        "Expert review and learning outcomes",
+        "Not assessed"
+      ]
+    ],
+    "notice": "This page does not distribute the full course, target source or model weights. Course generation uses the generic workflow; case-specific plans and checks are supplied separately.",
+    "routeEyebrow": "THE CONSTRUCTION SEQUENCE",
+    "routeTitle": "Establish the main flow before its complexity.",
+    "routeBody": "The sequence is designed for teaching. It does not claim to reproduce the original author's development history.",
+    "milestones": [
+      {
+        "title": "Frame constraints and a working skeleton",
+        "body": "Connect input validation, output naming and a temporary entry point to observe a small parameter flow.",
+        "count": "3 steps"
+      },
+      {
+        "title": "The production inference entry point",
+        "body": "Introduce the two-package workspace, argument assembly and pipeline contracts; remove the temporary entry point.",
+        "count": "3 steps"
+      },
+      {
+        "title": "Models and input conditions",
+        "body": "Study model loading, weights, text, audio and shared conditioning representations.",
+        "count": "5 steps"
+      },
+      {
+        "title": "From denoising to continuous chunks",
+        "body": "Understand denoising and the Transformer before introducing history chunks and feature caching.",
+        "count": "5 steps"
+      },
+      {
+        "title": "Decode and write video",
+        "body": "Follow the video VAE, latent resizing and media packaging back to a consumable file.",
+        "count": "3 steps"
+      },
+      {
+        "title": "Converge on the complete project",
+        "body": "Restore package guidance, documentation, licensing and assets, then compare the complete target tree.",
+        "count": "2 steps"
+      }
+    ],
+    "observationTitle": "An observable result by step three.",
+    "observation": [
+      "The local experiment uses a temporary CLI entry point with the target project's frame constraint and output-path logic. Nine frames exercise default naming, seventeen cover an explicit output path, and ten are rejected. This skeleton does not generate video.",
+      "The production entry point returns at step five and the temporary one is removed. Models, conditions, chunks and caching are introduced afterward, with their prerequisites visible."
+    ],
+    "comparisonTitle": "Compared with grouping files by path",
+    "comparison": "A separate baseline restores the same target tree in eight file-group steps. The teaching plan uses twenty-one steps and introduces observable behavior earlier. This is a course-design comparison, not evidence that learners understand it better.",
+    "evidenceTitle": "Record both the evidence and its limits.",
+    "evidence": [
+      "The local record covers an independent teaching history, source bytes and file modes, annotation anchors, temporary-code removal, syntax checks and skeleton behavior. Real inference still needs Python 3.11/CUDA, model weights and short audio, followed by a separate video-output check.",
+      "Comprehension and independent construction require learner assessment. A matching Git tree or passing syntax check does not establish an educational outcome."
+    ],
+    "recordLabels": [
+      "Course version",
+      "Fixed target commit",
+      "Target Git tree"
+    ],
+    "verificationLink": "Understand the generic verification model"
+  }
+}

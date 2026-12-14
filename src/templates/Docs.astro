@@ -1,0 +1,38 @@
+---
+import Intro from '../components/PageIntro.astro';
+import Arrow from '../components/Arrow.astro';
+import Command from '../components/CommandBlock.astro';
+import { messages, type Page } from '../i18n';
+import { localizedPath } from '../i18n/locales.mjs';
+import { repository, sourceDocument } from '../lib/links';
+import { commands } from '../data/commands';
+interface Props { locale: string; }
+const { locale } = Astro.props;
+const t = messages(locale).docs;
+const href = (page: Page) => localizedPath(locale, page, import.meta.env.BASE_URL);
+const ids = ['quickstart', 'artifacts', 'verification', 'boundaries', 'more'];
+const stepCommands = [commands.clone, commands.evidence, undefined, commands.build, commands.show];
+const artifacts = ['COURSE.md', 'course.json', 'plan.json', 'replay.git/', 'target.commit'];
+const moreLinks = [href('learn'), href('avatar'), sourceDocument('COURSE-FORMAT.md'), sourceDocument('AI-PLANNING.md'), `${repository}/tree/main/dapu`, href('community')];
+---
+<Intro locale={locale} page="docs" {...t} />
+<div class="container content-section docs-layout">
+  <aside class="docs-sidebar" aria-label={t.tocLabel}><p>{t.tocLabel}</p>{t.toc.map((label, index) => <a href={`#${ids[index]}`}>{label}</a>)}</aside>
+  <div class="docs-content">
+    <section id="quickstart">
+      <h2>{t.quickstartTitle}</h2>
+      <p>{t.requirements}</p>
+      {t.steps.map((step, index) => <>
+        <h3>{step.title}</h3>
+        <p>{step.body}</p>
+        {stepCommands[index]
+          ? <Command locale={locale} command={stepCommands[index]!} label={step.label} />
+          : <a class="text-link accent-link" href={sourceDocument('AI-PLANNING.md')}>{step.label}<Arrow diagonal /></a>}
+      </>)}
+    </section>
+    <section id="artifacts"><h2>{t.artifacts.title}</h2><p>{t.artifacts.body}</p><div class="table-scroll"><table><thead><tr>{t.artifacts.headers.map(header => <th scope="col">{header}</th>)}</tr></thead><tbody>{artifacts.map((file, index) => <tr><td><code>{file}</code></td><td>{t.artifacts.rows[index]}</td></tr>)}</tbody></table></div><Command locale={locale} command={commands.history} label={t.artifacts.historyLabel} /><a class="text-link accent-link" href={sourceDocument('COURSE-FORMAT.md')}>{t.artifacts.link}<Arrow diagonal /></a></section>
+    <section id="verification"><h2>{t.verification.title}</h2><p>{t.verification.body}</p><div class="table-scroll"><table><thead><tr>{t.verification.headers.map(header => <th scope="col">{header}</th>)}</tr></thead><tbody>{t.verification.rows.map(row => <tr>{row.map(value => <td>{value}</td>)}</tr>)}</tbody></table></div><p>{t.verification.note}</p></section>
+    <section id="boundaries"><h2>{t.boundaries.title}</h2><p>{t.boundaries.body}</p><ul>{t.boundaries.items.map(item => <li>{item}</li>)}</ul></section>
+    <section id="more"><h2>{t.moreTitle}</h2><p>{t.moreBody}</p><ul>{t.moreLinks.map((label, index) => <li><a href={moreLinks[index]}>{label}</a></li>)}</ul></section>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+---
+import { localizedRoutes } from '../i18n/locales.mjs';
+import { messages, type Page } from '../i18n';
+import Layout from '../layouts/SiteLayout.astro';
+import Home from '../templates/Home.astro';
+import Learn from '../templates/Learn.astro';
+import Docs from '../templates/Docs.astro';
+import Community from '../templates/Community.astro';
+import Avatar from '../templates/AvatarCase.astro';
+export function getStaticPaths() {
+  return localizedRoutes().map(route => ({ params: { path: route.path || undefined }, props: { locale: route.locale, page: route.page } }));
+}
+interface Props { locale: string; page: Page; }
+const { locale, page } = Astro.props;
+const t = messages(locale);
+const meta = page === 'home' ? { metaTitle: t.common.siteTitle, metaDescription: t.common.siteDescription } : t[page];
+const Template = { home: Home, learn: Learn, docs: Docs, community: Community, avatar: Avatar }[page];
+---
+<Layout locale={locale} page={page} title={meta.metaTitle} description={meta.metaDescription}><Template locale={locale} /></Layout>

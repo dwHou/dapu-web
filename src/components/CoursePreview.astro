@@ -1,0 +1,30 @@
+---
+import { messages } from '../i18n';
+import { previewCode } from '../data/preview-code';
+interface Props { locale: string; }
+const { locale } = Astro.props;
+const { preview: t } = messages(locale);
+---
+<div class="replay-preview" data-preview>
+  <div class="preview-topline"><span><span class="live-dot"></span>{t.eyebrow}</span><span>{t.kind}</span></div>
+  <div class="preview-layout">
+    <div class="preview-sidebar">
+      <p class="preview-course">{t.course}<span>{t.fictional}</span></p>
+      <div class="step-list" role="tablist" aria-label={t.tablist} aria-orientation="vertical">
+        {t.steps.map((step, index) => <button type="button" role="tab" id={`step-tab-${index}`} aria-controls={`step-panel-${index}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1} data-preview-tab={index}>
+          <span class="step-stone" aria-hidden="true">{index + 1}</span><span>{t.step} {index + 1}<span class="step-label">{step.label}</span></span><span class="step-caret" aria-hidden="true">↗</span>
+        </button>)}
+      </div>
+      <div class="preview-progress"><span>{t.progressNote}</span><span data-preview-count aria-live="polite">01 / 04</span><progress aria-label={t.progress} max="4" value="1" data-preview-progress>1 / 4</progress></div>
+    </div>
+    <div class="preview-panels">
+      {t.steps.map((step, index) => <section class="preview-panel" id={`step-panel-${index}`} role="tabpanel" aria-labelledby={`step-tab-${index}`} tabindex="0" hidden={index !== 0} data-preview-panel={index}>
+        <div class="preview-explanation"><span class="eyebrow">{t.why}</span><h3>{step.title}</h3><p>{step.why}</p></div>
+        <div class="code-window"><div class="code-title"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{previewCode[index].file} · {t.codeLabel}</span><span class="code-added">{t.added}</span></div><pre><code>{previewCode[index].code}</code></pre><div class="code-result"><span class="result-label">{t.result}</span><pre>{step.output}</pre></div></div>
+        <p class="preview-question"><span aria-hidden="true">↳</span> {t.question}<strong>{step.question}</strong></p>
+      </section>)}
+    </div>
+  </div>
+  <p class="preview-disclaimer">{t.disclaimer}</p>
+  <noscript><p class="no-script-note">{t.noScript}</p></noscript>
+</div>

@@ -1,6 +1,8 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../layouts/SiteLayout.astro';
 import Arrow from '../components/Arrow.astro';
-import { sitePath } from '../lib/links';
+import { messages } from '../i18n';
+import { localizedPath } from '../i18n/locales.mjs';
+const t = messages('en').common;
 ---
-<Layout title="这一手还未落下 — dapu · 打谱"><div class="container not-found"><p class="eyebrow section-kicker">404 / NOT ON THE BOARD</p><h1>这一手，还未落下。</h1><p>没有找到这个页面。回到首页，或从教程继续探索。</p><a class="button button-primary" href={sitePath()}>回到首页 <Arrow /></a></div></Layout>
+<Layout locale="en" page="home" title={`${t.notFoundTitle} — Dapu`} noindex><div class="container not-found"><p class="eyebrow section-kicker">404</p><h1>{t.notFoundTitle}</h1><p>{t.notFoundBody}</p><a class="button button-primary" href={localizedPath('en', 'home', import.meta.env.BASE_URL)}>{t.backHome}<Arrow /></a></div></Layout>

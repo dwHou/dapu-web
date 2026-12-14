@@ -1,0 +1,10 @@
+---
+import { messages } from '../i18n';
+interface Props { locale: string; command: string; label: string; }
+const { locale, command, label } = Astro.props;
+const { common: t } = messages(locale);
+---
+<div class="command-block" data-command>
+  <div class="command-toolbar"><span>{label}</span><span class="copy-controls"><span data-copy-status role="status" aria-live="polite"></span><button type="button" data-copy data-copy-success={t.copied} data-copy-failed={t.copyFailed} aria-label={`${t.copyLabel} ${label}`}>{t.copy} <span aria-hidden="true">⧉</span></button></span></div>
+  <pre><code>{command}</code></pre>
+</div>

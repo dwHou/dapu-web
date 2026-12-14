@@ -1,0 +1,30 @@
+---
+import Arrow from './Arrow.astro';
+import { repository } from '../lib/links';
+import { locales, localeInfo, localizedPath } from '../i18n/locales.mjs';
+import { messages, type Page } from '../i18n';
+interface Props { locale: string; page: Page; }
+const { locale, page } = Astro.props;
+const t = messages(locale);
+const info = localeInfo(locale);
+const pageIds = ['home', 'learn', 'docs', 'community'] as const;
+const href = (code: string, id: Page) => localizedPath(code, id, import.meta.env.BASE_URL);
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href={href(locale, 'home')} aria-label={`Dapu · ${t.common.home}`}>
+      <span class="brand-stones" aria-hidden="true"><i></i><i></i></span>
+      <span>dapu{locale === 'zh' && <><span class="wordmark-divider">/</span><span class="wordmark-cn">打谱</span></>}</span>
+    </a>
+    <nav class="main-nav" aria-label={t.common.navLabel}>
+      {pageIds.map((id, index) => <a href={href(locale, id)} aria-current={page === id || (id === 'learn' && page === 'avatar') ? 'page' : undefined}>{t.common.nav[index]}</a>)}
+    </nav>
+    <div class="header-controls">
+      <details class="language-menu">
+        <summary aria-label={`${t.common.language}: ${info.name}`}><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4" /><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z" stroke="currentColor" stroke-width="1.4" /></svg><span>{info.short}</span><span class="language-caret" aria-hidden="true">⌄</span></summary>
+        <ul aria-label={t.common.language}>{locales.map(option => <li><a href={href(option.code, page)} lang={option.htmlLang} hreflang={option.htmlLang} aria-current={option.code === locale ? 'true' : undefined} data-language-switch>{option.name}<span aria-hidden="true">{option.code === locale ? '✓' : '↗'}</span></a></li>)}</ul>
+      </details>
+      <a class="header-github" href={repository} target="_blank" rel="noopener noreferrer" aria-label={t.common.github}><span class="github-label">GitHub</span><Arrow diagonal /></a>
+    </div>
+  </div>
+</header>

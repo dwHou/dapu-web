@@ -1,0 +1,16 @@
+---
+import Intro from '../components/PageIntro.astro';
+import Arrow from '../components/Arrow.astro';
+import Preview from '../components/CoursePreview.astro';
+import { messages, type Page } from '../i18n';
+import { localizedPath } from '../i18n/locales.mjs';
+interface Props { locale: string; }
+const { locale } = Astro.props;
+const t = messages(locale).learn;
+const href = (page: Page) => localizedPath(locale, page, import.meta.env.BASE_URL);
+const practiceLinks = [`${href('docs')}#artifacts`, `${href('docs')}#quickstart`, href('community')];
+---
+<Intro locale={locale} page="learn" {...t}><div class="hero-actions"><a class="button button-primary" href="#walkthrough">{t.primary}<Arrow /></a><a class="text-link" href={href('avatar')}>{t.secondary}<Arrow /></a></div></Intro>
+<section class="content-section" id="walkthrough"><div class="container"><div class="section-intro"><div><p class="eyebrow section-kicker">{t.routeEyebrow}</p><h2>{t.routeTitle}</h2></div><p>{t.routeBody}</p></div><ol class="milestones">{t.milestones.map((milestone, index) => <li class="milestone"><span class="milestone-no">0{index + 1}</span><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div><span class="milestone-question">{milestone.question}</span><span class="milestone-count">{milestone.tag}</span></li>)}</ol><aside class="notice">{t.notice} <a href={`${href('docs')}#quickstart`}>{t.noticeLink} →</a></aside></div></section>
+<section class="content-section" id="preview"><div class="container"><div class="section-intro"><h2>{t.previewTitle}</h2><p>{t.previewBody}</p></div><Preview locale={locale} /></div></section>
+<section class="content-section"><div class="container"><div class="section-intro"><h2>{t.practiceTitle}</h2></div><div class="reading-grid">{t.practice.map((item, index) => <article class="reading-card"><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.body}</p><a class="text-link" href={practiceLinks[index]}>{item.cta}<Arrow /></a></article>)}</div></div></section>
