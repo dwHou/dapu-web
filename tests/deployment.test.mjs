@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { deploymentConfig } from '../src/lib/deployment.mjs';
 
 test('Pages defaults preserve the dapu project subpath', () => {
-  assert.deepEqual(deploymentConfig({}), { site: 'https://dwhou.github.io', base: '/dapu/' });
+  assert.deepEqual(deploymentConfig({}), { site: 'https://dwhou.github.io', base: '/dapu-web/' });
 });
 
 test('a standalone repository or custom domain can use the root path', () => {

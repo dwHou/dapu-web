@@ -1,6 +1,6 @@
 # 官网验收记录
 
-日期：2026-12-14。验收对象为独立的 dapu-web 静态站点，默认发布路径 `/dapu/`。
+日期：2026-12-14。验收对象为独立的 dapu-web 静态站点，默认发布路径 `/dapu-web/`（`/dapu/` 为核心仓库可选跳转入口）。
 
 ## 已完成
 
@@ -11,7 +11,7 @@
 - **链接与资源**：21 个内部页面/锚点检查通过。两张指定图片正常加载，原件和发布副本逐字节一致。未出现浏览器控制台错误、CSP 错误或资源加载失败。
 - **依赖审计**：固定 `css-what@8.1.0` 后，npm audit 报告 0 个漏洞。
 - **静态输出**：约 320 KB，仅 HTML、CSS、JS、SVG、WebP 和 robots.txt，无符号链接、目标仓库、Git 课程对象、权重或凭据。
-- **工作流**：两个 YAML 文件可解析；官方 Actions 固定至经远端查询的提交。前端 CI 仅构建，核心仓库 Pages 工作流显式检出独立前端。
+- **工作流**：两个 YAML 文件可解析；官方 Actions 固定至经远端查询的提交。前端 pages.yml 在 main 推送后自动构建部署，PR 只构建；核心仓库 Pages 工作流只发布固定跳转。
 - **OpenSpec**：核心仓库的 add-project-website 严格校验通过。
 
 截图由浏览器验收脚本生成到 `test-results/`，不进入 Git 历史。`home-desktop.png` 为桌面首屏，其余为桌面和手机的各页面长截图。
@@ -32,4 +32,4 @@
 
 独立 Git 仓库已迁到 `/Applications/Programming/code/dapu-web`，不再位于核心仓库。完整源码已保存为本地 Git 提交。GitHub 远端已创建，但本次未能推送：HTTPS 终端没有可用的凭据，现有 SSH 连接的主机身份校验未通过。未修改主机信任或降低校验。
 
-可以在已登录的 GitHub Desktop 中添加该本地仓库并 Push origin，随后按 README 在 dapu 仓库启用 Pages 并运行发布工作流。当前没有观察到线上部署成功，不将预期 Pages 地址标为已上线。
+可以在已登录的 GitHub Desktop 中添加该本地仓库并 Push origin，随后按 README 在 dapu-web 仓库把 Pages Source 设为 GitHub Actions，即可在 main 推送时自动发布。当前没有观察到线上部署成功，不将预期 Pages 地址标为已上线。

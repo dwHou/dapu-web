@@ -11,13 +11,13 @@ from playwright.sync_api import expect, sync_playwright
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--url", default="http://127.0.0.1:4321/dapu/")
+    parser.add_argument("--url", default="http://127.0.0.1:4321/dapu-web/")
     args = parser.parse_args()
     url = urlparse(args.url)
     if (url.scheme != "http" or url.hostname not in {"127.0.0.1", "localhost"}
             or url.username or url.password or url.query or url.fragment
-            or url.path != "/dapu/" or not url.port):
-        parser.error("--url must be a local HTTP preview at /dapu/ with an explicit port")
+            or url.path not in {"/dapu/", "/dapu-web/"} or not url.port):
+        parser.error("--url must be a local HTTP preview at /dapu-web/ or /dapu/ with an explicit port")
 
     output = Path(__file__).resolve().parent.parent / "test-results"
     output.mkdir(exist_ok=True)
@@ -46,7 +46,7 @@ def main() -> None:
                     assert page.locator('meta[http-equiv="Content-Security-Policy"]').count() == 1
                     for link in page.locator('a[href]').evaluate_all("links => links.map(link => link.getAttribute('href'))"):
                         assert link and not link.startswith(("javascript:", "http://")), link
-                        if link.startswith("/dapu/") or link.startswith("#"):
+                        if link.startswith(url.path) or link.startswith("#"):
                             checked_links.add(urljoin(page.url, link))
                     for img in page.locator("img").all():
                         img.scroll_into_view_if_needed()
@@ -81,7 +81,7 @@ def main() -> None:
             # Verify actual local page/anchor targets rather than only URL strings.
             for target in sorted(checked_links):
                 parsed = urlparse(target)
-                assert parsed.netloc == url.netloc and parsed.path.startswith("/dapu/")
+                assert parsed.netloc == url.netloc and parsed.path.startswith(url.path)
                 response = page.goto(target, wait_until="networkidle")
                 if response is not None:
                     assert response.status == 200, target

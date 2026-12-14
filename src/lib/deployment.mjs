@@ -1,7 +1,7 @@
 /** Only public deployment settings cross the environment-to-build boundary. */
 export function deploymentConfig(environment) {
   const site = environment.SITE_URL ?? 'https://dwhou.github.io';
-  const base = environment.BASE_PATH ?? '/dapu/';
+  const base = environment.BASE_PATH ?? '/dapu-web/';
   if (typeof site !== 'string' || site.length > 2048) {
     throw new Error('SITE_URL must be a public HTTPS origin.');
   }
