@@ -4,13 +4,16 @@ import Arrow from '../components/Arrow.astro';
 import Command from '../components/CommandBlock.astro';
 import { messages, type Page } from '../i18n';
 import { localizedPath } from '../i18n/locales.mjs';
-import { repository, sourceDocument } from '../lib/links';
+import { repository, sitePath, sourceDocument } from '../lib/links';
+import { scenes } from '../lib/vscode-artwork.mjs';
 import { commands } from '../data/commands';
 interface Props { locale: string; }
 const { locale } = Astro.props;
 const t = messages(locale).docs;
+const art = messages(locale).vscodeArtwork;
 const href = (page: Page) => localizedPath(locale, page, import.meta.env.BASE_URL);
-const ids = ['quickstart', 'artifacts', 'verification', 'boundaries', 'more'];
+const ids = ['quickstart', 'vscode', 'cli', 'artifacts', 'verification', 'boundaries', 'more'];
+const releases = `${repository}/releases/latest`;
 const stepCommands = [commands.clone, commands.evidence, undefined, commands.build, commands.show];
 const artifacts = ['COURSE.md', 'course.json', 'plan.json', 'replay.git/', 'target.commit'];
 const moreLinks = [href('learn'), href('avatar'), sourceDocument('COURSE-FORMAT.md'), sourceDocument('AI-PLANNING.md'), `${repository}/tree/main/dapu`, href('community')];
@@ -21,6 +24,30 @@ const moreLinks = [href('learn'), href('avatar'), sourceDocument('COURSE-FORMAT.
   <div class="docs-content">
     <section id="quickstart">
       <h2>{t.quickstartTitle}</h2>
+      <p>{t.start.intro}</p>
+      <div class="start-paths">
+        <a class="start-path" href="#vscode"><span class="start-path-kicker">01</span><span>{t.start.vscode}</span><Arrow /></a>
+        <a class="start-path" href="#cli"><span class="start-path-kicker">02</span><span>{t.start.cli}</span><Arrow /></a>
+      </div>
+      <div id="vscode" class="docs-subsection">
+        <h2>{t.vscode.title}</h2>
+        <p>{t.vscode.body}</p>
+        <p>{t.vscode.requirements}</p>
+        <a class="button button-primary docs-download" href={releases}>{t.vscode.download}<Arrow diagonal /></a>
+        <ol class="tutorial-steps">
+          {t.vscode.steps.map((step, index) => <li class="tutorial-step">
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+            <figure class="tutorial-figure">
+              <img src={sitePath(`images/vscode-${scenes[index]}.${locale}.svg`)} alt={art[scenes[index]].alt} width="960" height="560" loading={index ? 'lazy' : 'eager'} decoding="async" />
+            </figure>
+          </li>)}
+        </ol>
+        <aside class="notice">{t.vscode.manual}</aside>
+        <p>{t.vscode.privacy}</p>
+      </div>
+      <div id="cli" class="docs-subsection">
+      <h2>{t.cliTitle}</h2>
       <p>{t.requirements}</p>
       {t.steps.map((step, index) => <>
         <h3>{step.title}</h3>
@@ -29,6 +56,7 @@ const moreLinks = [href('learn'), href('avatar'), sourceDocument('COURSE-FORMAT.
           ? <Command locale={locale} command={stepCommands[index]!} label={step.label} />
           : <a class="text-link accent-link" href={sourceDocument('AI-PLANNING.md')}>{step.label}<Arrow diagonal /></a>}
       </>)}
+      </div>
     </section>
     <section id="artifacts"><h2>{t.artifacts.title}</h2><p>{t.artifacts.body}</p><div class="table-scroll"><table><thead><tr>{t.artifacts.headers.map(header => <th scope="col">{header}</th>)}</tr></thead><tbody>{artifacts.map((file, index) => <tr><td><code>{file}</code></td><td>{t.artifacts.rows[index]}</td></tr>)}</tbody></table></div><Command locale={locale} command={commands.history} label={t.artifacts.historyLabel} /><a class="text-link accent-link" href={sourceDocument('COURSE-FORMAT.md')}>{t.artifacts.link}<Arrow diagonal /></a></section>
     <section id="verification"><h2>{t.verification.title}</h2><p>{t.verification.body}</p><div class="table-scroll"><table><thead><tr>{t.verification.headers.map(header => <th scope="col">{header}</th>)}</tr></thead><tbody>{t.verification.rows.map(row => <tr>{row.map(value => <td>{value}</td>)}</tr>)}</tbody></table></div><p>{t.verification.note}</p></section>

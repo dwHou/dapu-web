@@ -170,3 +170,20 @@
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
 }
+
+/* Quickstart: two ways to start, and the illustrated VS Code tutorial. */
+.start-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-block: 22px 8px; }
+.start-path { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 18px 20px; border: 1px solid var(--line); background: var(--paper-light); color: var(--ink); font-size: 13px; line-height: 1.7; transition: border-color .2s; }
+.start-path:hover, .start-path:focus-visible { border-color: var(--accent); }
+.start-path-kicker { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.docs-subsection { margin-top: 46px; padding-top: 34px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+.docs-download { margin-top: 10px; }
+.tutorial-steps { list-style: none; padding: 0 !important; margin-top: 30px !important; counter-reset: none; }
+.tutorial-step + .tutorial-step { margin-top: 40px !important; }
+.tutorial-step h3 { margin-top: 0 !important; }
+.tutorial-figure { margin: 18px 0 0; padding: 14px; background: var(--paper-light); border: 1px solid var(--line); box-shadow: 0 18px 40px -28px rgba(41, 45, 41, .45); }
+.tutorial-figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 760px) {
+  .start-paths { grid-template-columns: 1fr; }
+  .tutorial-figure { padding: 6px; }
+}

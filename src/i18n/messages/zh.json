@@ -292,12 +292,54 @@
     "tocLabel": "本页内容",
     "toc": [
       "快速开始",
+      "在 VS Code 中",
+      "在命令行中",
       "课程产物",
       "理解验证",
       "源码边界",
       "继续阅读"
     ],
     "quickstartTitle": "为你的仓库，制作一门课程。",
+    "start": {
+      "intro": "创建和学习课程有两种方式，两者产出的是同一种经过验证的课程。",
+      "vscode": "在 VS Code 中，全程不用敲命令：安装插件，按向导点选，在编辑器里学习。",
+      "cli": "在命令行中：导出证据，编写或生成计划，再用 Python 构建。"
+    },
+    "vscode": {
+      "title": "在 VS Code 中学习，全程不用敲命令。",
+      "body": "Dapu 插件在编辑器里覆盖完整流程：用你自己的 AI 助手为本地仓库规划课程，审阅、构建并验证，然后一手一手地重演。",
+      "requirements": "需要 VS Code 1.90 或更新版本、Git，以及用于构建课程的 Python 3.11 或更新版本。使用 AI 规划时，需要用自己的账号登录 Claude Code 或 Codex CLI。只学习现成的课程时，有 VS Code 和 Git 就够了。",
+      "download": "下载最新版插件",
+      "steps": [
+        {
+          "title": "1. 安装插件",
+          "body": "从 GitHub 最新发布中下载 dapu-<版本>.vsix。在 VS Code 中打开命令面板（macOS 按 ⌘⇧P，其他系统按 Ctrl+Shift+P），运行“扩展：从 VSIX 安装…”，选择下载的文件。活动栏里会出现一个棋盘图标。"
+        },
+        {
+          "title": "2. 新建课程",
+          "body": "点击 Dapu 图标，在“工作室”视图中点“新建课程”，向导会在代码旁打开。选择一个本地 Git 仓库；Dapu 只读取它，不会修改。"
+        },
+        {
+          "title": "3. 描述学习目标，选择 AI 助手",
+          "body": "选择要重演的版本，再描述学习者是谁、想弄懂什么，课程会用这段描述的语言来写。选择 Claude Code 或 Codex。发送任何内容之前，会弹出对话框列出服务、仓库、版本和源码规模；点“发送并继续”之前，什么都不会离开你的电脑。"
+        },
+        {
+          "title": "4. 看着计划成形",
+          "body": "AI 助手先列出里程碑大纲，再一个里程碑一个里程碑地展开成步骤和每一手。每一轮都先校验再保留，失败的一轮会自动重试一次。你可以随时取消，之后在“工作室”里接着来。"
+        },
+        {
+          "title": "5. 审阅、修改、构建",
+          "body": "审阅面板列出每个里程碑和步骤、其中的每一手，以及校验错误和粒度预算警告。用自然语言写下修改意见就能得到新版本，可以并排对比各个版本，然后点“构建课程”。Dapu 会先构建并独立验证，再打开课程。"
+        },
+        {
+          "title": "6. 一手一手地学",
+          "body": "“课程”视图列出里程碑、步骤和每一手。每一手都以 diff 打开，作者讲解就在代码旁边；“讲解”视图说明这一步为什么出现。按 Alt+] 进入下一手。在任意一行旁点 + 写自己的笔记，或者点“先猜下一手”，自己先写再揭晓。"
+        }
+      ],
+      "manual": "没有 AI 助手？在向导中选择“手动规划”。Dapu 会导出证据并复制一段提示词，你可以在任何地方使用；把得到的计划文件导入回来，就能继续审阅。",
+      "privacy": "AI 助手只能读取所选版本的一份临时副本，不能修改文件或执行命令。请确认你有权把这些源码分享给所选的服务。"
+    },
+    "cliTitle": "使用命令行。",
     "requirements": "需要 Python 3.11 或更新版本以及 Git。核心本地工具使用 Python 标准库。Git 文件树重演与语言无关；内置符号分析和语法检查目前面向 Python。",
     "steps": [
       {
@@ -525,5 +567,119 @@
     "verified": "第 42 步 → 与目标源码一致 ✓",
     "footer": "像棋手研究棋谱一样，沿着构建顺序理解每次选择。",
     "commentLoop": "# 运行主循环"
+  },
+  "vscodeArtwork": {
+    "common": {
+      "windowTitle": "avatarforever — Visual Studio Code",
+      "container": "Dapu",
+      "studio": "工作室",
+      "course": "课程",
+      "lesson": "讲解",
+      "statusIdle": "Dapu"
+    },
+    "install": {
+      "alt": "VS Code 命令面板中选中了“扩展：从 VSIX 安装…”，文件对话框选中了 dapu-0.2.0.vsix，右下角提示插件已安装。",
+      "palette": "从 VSIX 安装",
+      "command": "扩展：从 VSIX 安装…",
+      "other1": "扩展：安装扩展",
+      "other2": "扩展：显示已安装的扩展",
+      "dialogTitle": "从 VSIX 安装",
+      "installButton": "安装",
+      "toast": "已完成 Dapu 插件的安装。"
+    },
+    "studio": {
+      "alt": "活动栏中选中了 Dapu 图标。“工作室”视图里有“新建课程”按钮，新建课程向导停在第一步“仓库”，可以点“选择文件夹…”。",
+      "welcome1": "把一个本地 Git 仓库",
+      "welcome2": "变成一步一步的课程。",
+      "newCourse": "新建课程",
+      "tab": "新建课程",
+      "heading": "新建课程",
+      "subtitle": "重演高手搭建仓库的过程。",
+      "step1": "仓库",
+      "step2": "版本",
+      "step3": "学习目标",
+      "step4": "AI 助手",
+      "step5": "规划",
+      "cardTitle": "仓库",
+      "cardHelp": "选择一个本地 Git 仓库，它只会被读取。",
+      "chooseFolder": "选择文件夹…"
+    },
+    "goal": {
+      "alt": "向导中填好了学习目标，AI 助手选择了 Claude Code。确认对话框说明将发送哪些内容，并提供“发送并继续”。",
+      "cardTitle": "学习目标",
+      "goalText1": "我会 Python，想弄明白推理管线",
+      "goalText2": "是怎么一步步搭起来的。",
+      "assistant": "AI 助手",
+      "claude": "Claude Code",
+      "claudeDetail": "版本 2.1.6",
+      "codex": "Codex",
+      "codexDetail": "未安装",
+      "manual": "手动规划",
+      "manualDetail": "复制提示词",
+      "dialogTitle": "Claude Code 将读取这个版本的源码。",
+      "dialogLine1": "仓库：~/code/avatarforever",
+      "dialogLine2": "版本：main（de4deb6a55c9）· 127 个文件",
+      "dialogLine3": "它只读取一份临时副本，不能修改文件。",
+      "cancel": "取消",
+      "send": "发送并继续"
+    },
+    "planning": {
+      "alt": "“工作室”视图中草稿显示为“规划中”。向导列出规划进度：导出证据、生成里程碑大纲、读取文件、展开里程碑，并提供“取消”按钮。",
+      "draft": "AvatarForever",
+      "draftStage": "规划中",
+      "cardTitle": "规划",
+      "log1": "正在导出源码证据…",
+      "log2": "正在生成里程碑大纲…",
+      "log3": "读取 source/inference.py",
+      "log4": "正在展开里程碑 1/6：从帧数约束到入口",
+      "log5": "读取 source/util.py",
+      "cancel": "取消"
+    },
+    "review": {
+      "alt": "审阅面板左侧列出里程碑和步骤，右侧显示所选步骤的理由和每一手，下方有修改意见输入框、“修改”按钮和“构建课程”按钮。",
+      "tab": "审阅计划",
+      "title": "AvatarForever · 一手一手搭出推理入口",
+      "chipSteps": "36 个步骤",
+      "chipMoves": "99 手",
+      "chipValid": "计划有效",
+      "chipWarnings": "1 处超出预算",
+      "milestone1": "从帧数约束到可观察的入口",
+      "milestone2": "接入正式推理入口",
+      "step1": "保留帧数校验",
+      "step2": "为运行结果选择输出路径",
+      "step3": "运行最小命令行闭环",
+      "step4": "建立两包工作区",
+      "step5": "定义推理命令行参数",
+      "detailTitle": "保留帧数校验",
+      "why": "为什么",
+      "whyText1": "先解决调用者的输入能否合法映射到帧数，",
+      "whyText2": "再引入任何模型。",
+      "moves": "每一手",
+      "move1": "写出 valid_num_frames",
+      "move2": "写出 resolve_output_path",
+      "feedback": "提出修改意见",
+      "feedbackText": "把管线接口的步骤拆得更细。",
+      "revise": "让 AI 修改",
+      "build": "构建课程"
+    },
+    "learn": {
+      "alt": "“课程”视图列出里程碑、步骤和每一手及其进度。编辑器以 diff 显示当前这一手，旁边是作者讲解；“讲解”视图说明这一步，并提供“下一手”按钮。",
+      "milestone1": "从帧数约束到可观察的入口",
+      "milestone2": "接入正式推理入口",
+      "step1": "保留帧数校验",
+      "step2": "选择输出路径",
+      "step3": "运行最小命令行闭环",
+      "move1": "optional_int",
+      "move2": "resolve_output_path",
+      "tab": "util.py · S1.2 手②",
+      "note": "NOTE",
+      "noteText": "默认文件名记录了帧数和分块参数。",
+      "lessonTitle": "为运行结果选择输出路径",
+      "lessonWhy1": "默认命名让每次运行都可追溯；",
+      "lessonWhy2": "显式指定的路径优先。",
+      "prev": "上一手",
+      "next": "下一手",
+      "status": "Dapu · M1 S1.2 手 2/2 · 2/36"
+    }
   }
 }

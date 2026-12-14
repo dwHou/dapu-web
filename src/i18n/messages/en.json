@@ -292,12 +292,54 @@
     "tocLabel": "On this page",
     "toc": [
       "Quickstart",
+      "In VS Code",
+      "On the command line",
       "Course files",
       "Verification",
       "Source boundaries",
       "Further reading"
     ],
     "quickstartTitle": "Create a course for your repository.",
+    "start": {
+      "intro": "There are two ways to create and study a course. Both produce the same verified course.",
+      "vscode": "In VS Code, without typing a command: install the extension, click through a wizard, and learn in the editor.",
+      "cli": "On the command line: export evidence, write or generate a plan, and build with Python."
+    },
+    "vscode": {
+      "title": "Learn in VS Code without typing a command.",
+      "body": "The Dapu extension covers the whole path in the editor: plan a course for a local repository with your own AI assistant, review it, build and verify it, then replay it one move at a time.",
+      "requirements": "You need VS Code 1.90 or newer, Git, and Python 3.11 or newer to build courses. For AI planning, sign in to Claude Code or the Codex CLI with your own account. Studying an existing course needs only VS Code and Git.",
+      "download": "Download the latest extension",
+      "steps": [
+        {
+          "title": "1. Install the extension",
+          "body": "Download dapu-<version>.vsix from the latest GitHub release. In VS Code, open the Command Palette (⌘⇧P on macOS, Ctrl+Shift+P elsewhere), run Extensions: Install from VSIX…, and choose the file. A board icon appears in the activity bar."
+        },
+        {
+          "title": "2. Start a new course",
+          "body": "Click the Dapu icon, then New Course in the Studio view. The wizard opens beside your code. Choose a local Git repository; Dapu only reads it and never changes it."
+        },
+        {
+          "title": "3. Describe your goal and choose an assistant",
+          "body": "Pick the version to replay, then describe who is learning and what they want to understand, in the language the course should use. Choose Claude Code or Codex. Before anything is sent, a dialog lists the service, the repository, the version and the amount of source; nothing leaves your machine until you choose Send and continue."
+        },
+        {
+          "title": "4. Watch the plan take shape",
+          "body": "The assistant outlines milestones first, then expands one milestone at a time into steps and moves. Every round is validated before it is kept, and a failed round is retried once. You can cancel at any time and continue later from the Studio view."
+        },
+        {
+          "title": "5. Review, revise and build",
+          "body": "The review panel shows each milestone and step, the moves inside it, and any validation errors or budget warnings. Ask for changes in plain language to get a new version, compare versions side by side, then choose Build course. Dapu builds the course and verifies it independently before opening it."
+        },
+        {
+          "title": "6. Learn one move at a time",
+          "body": "The Course view lists milestones, steps and moves. Each move opens as a diff with the author’s notes beside the code; the Lesson view explains why the step exists. Press Alt+] for the next move. Add your own notes with the + beside any line, or choose Guess the next move to write it yourself before the reveal."
+        }
+      ],
+      "manual": "No assistant? Choose Plan manually in the wizard. Dapu exports the evidence and copies a prompt you can use anywhere; import the plan file it returns and continue with review.",
+      "privacy": "Assistants read a temporary copy of the chosen version and cannot change files or run commands. Make sure you are allowed to share the source with the service you choose."
+    },
+    "cliTitle": "Use the command line.",
     "requirements": "You need Python 3.11 or newer and Git. The local core uses the Python standard library. Git-tree reconstruction is language independent; built-in symbol analysis and syntax checks currently focus on Python.",
     "steps": [
       {
@@ -525,5 +567,119 @@
     "verified": "Step 42 → source diff: identical ✓",
     "footer": "Like studying a Go game, follow the decisions behind the code.",
     "commentLoop": "# Run the main loop"
+  },
+  "vscodeArtwork": {
+    "common": {
+      "windowTitle": "avatarforever — Visual Studio Code",
+      "container": "Dapu",
+      "studio": "Studio",
+      "course": "Course",
+      "lesson": "Lesson",
+      "statusIdle": "Dapu"
+    },
+    "install": {
+      "alt": "The VS Code Command Palette with Extensions: Install from VSIX selected, a file dialog choosing dapu-0.2.0.vsix, and a notification that the extension is installed.",
+      "palette": "install from vsix",
+      "command": "Extensions: Install from VSIX…",
+      "other1": "Extensions: Install Extensions",
+      "other2": "Extensions: Show Installed Extensions",
+      "dialogTitle": "Install from VSIX",
+      "installButton": "Install",
+      "toast": "Completed installing the Dapu extension."
+    },
+    "studio": {
+      "alt": "The Dapu activity bar icon is selected. The Studio view shows a New Course button, and the new-course wizard is open on its first step, Repository, with a Choose folder button.",
+      "welcome1": "Turn a local Git repository",
+      "welcome2": "into a step-by-step course.",
+      "newCourse": "New Course",
+      "tab": "New course",
+      "heading": "New course",
+      "subtitle": "Replay how an expert builds a repository.",
+      "step1": "Repository",
+      "step2": "Version",
+      "step3": "Learning goal",
+      "step4": "Assistant",
+      "step5": "Plan",
+      "cardTitle": "Repository",
+      "cardHelp": "Choose a local Git repository. It is only read.",
+      "chooseFolder": "Choose folder…"
+    },
+    "goal": {
+      "alt": "The wizard shows a learning goal and the assistant choice with Claude Code selected. A confirmation dialog explains what will be sent and offers Send and continue.",
+      "cardTitle": "Learning goal",
+      "goalText1": "I know Python and want to understand how the",
+      "goalText2": "inference pipeline is put together.",
+      "assistant": "Assistant",
+      "claude": "Claude Code",
+      "claudeDetail": "Version 2.1.6",
+      "codex": "Codex",
+      "codexDetail": "Not installed",
+      "manual": "Plan manually",
+      "manualDetail": "Copy a prompt",
+      "dialogTitle": "Claude Code will read this version’s source.",
+      "dialogLine1": "Repository: ~/code/avatarforever",
+      "dialogLine2": "Version: main (de4deb6a55c9) · 127 files",
+      "dialogLine3": "It reads a temporary copy and cannot change files.",
+      "cancel": "Cancel",
+      "send": "Send and continue"
+    },
+    "planning": {
+      "alt": "The Studio view shows the draft as Planning. The wizard lists planning progress: evidence exported, milestones outlined, files read and a milestone being expanded, with a Cancel button.",
+      "draft": "AvatarForever",
+      "draftStage": "Planning",
+      "cardTitle": "Plan",
+      "log1": "Exporting source evidence…",
+      "log2": "Outlining milestones…",
+      "log3": "Reading source/inference.py",
+      "log4": "Expanding milestone 1/6: Frames to an entry point",
+      "log5": "Reading source/util.py",
+      "cancel": "Cancel"
+    },
+    "review": {
+      "alt": "The plan review panel lists milestones and steps on the left and the selected step’s reasoning and moves on the right, with a feedback box, a Revise button and a Build course button.",
+      "tab": "Plan review",
+      "title": "AvatarForever, one move at a time",
+      "chipSteps": "36 steps",
+      "chipMoves": "99 moves",
+      "chipValid": "Valid plan",
+      "chipWarnings": "1 over budget",
+      "milestone1": "Frames to an entry point",
+      "milestone2": "The real inference entry",
+      "step1": "Validate frame counts",
+      "step2": "Choose the output path",
+      "step3": "Run a minimal CLI loop",
+      "step4": "Set up the workspace",
+      "step5": "Define the CLI arguments",
+      "detailTitle": "Validate frame counts",
+      "why": "Why",
+      "whyText1": "Decide first whether a caller’s input maps to a valid",
+      "whyText2": "frame count, before any model is involved.",
+      "moves": "Moves",
+      "move1": "Write valid_num_frames",
+      "move2": "Write resolve_output_path",
+      "feedback": "Ask for changes",
+      "feedbackText": "Split the pipeline steps into smaller ones.",
+      "revise": "Revise",
+      "build": "Build course"
+    },
+    "learn": {
+      "alt": "The Course view shows milestones, steps and moves with progress marks. The editor shows the current move as a diff with an author note, and the Lesson view explains the step with a Next move button.",
+      "milestone1": "Frames to an entry point",
+      "milestone2": "The real inference entry",
+      "step1": "Validate frame counts",
+      "step2": "Choose the output path",
+      "step3": "Run a minimal CLI loop",
+      "move1": "optional_int",
+      "move2": "resolve_output_path",
+      "tab": "util.py · S1.2 move ②",
+      "note": "NOTE",
+      "noteText": "The default name records frames and chunks.",
+      "lessonTitle": "Choose the output path",
+      "lessonWhy1": "Default names make each run traceable;",
+      "lessonWhy2": "an explicit path always wins.",
+      "prev": "Previous",
+      "next": "Next move",
+      "status": "Dapu · M1 S1.2 Move 2/2 · 2/36"
+    }
   }
 }
