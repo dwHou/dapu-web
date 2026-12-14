@@ -1,0 +1,2 @@
+# Browser acceptance only. Not installed or shipped by the website build.
+playwright==1.58.0

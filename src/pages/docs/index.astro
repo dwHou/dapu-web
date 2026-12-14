@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Arrow from '../../components/Arrow.astro';
+import Command from '../../components/Command.astro';
+import { repository, sitePath, sourceDocument } from '../../lib/links';
+const clone = 'git clone https://github.com/dwHou/dapu.git\ncd dapu\npython3 --version\ngit --version';
+const evidence = 'repo="/path/to/project"\nmkdir -p build\npython3 -m dapu planner-input "$repo" --ref HEAD \\\n  --learner "会 Python，希望理解项目的核心流程" \\\n  --output build/evidence.json';
+const build = 'python3 -m dapu build "$repo" build/plan.json build/course\npython3 -m dapu verify build/course';
+const show = 'python3 -m dapu show build/course "step-id-from-course" --diff';
+const history = 'git --git-dir=build/course/replay.git \\\n  log --reverse --oneline replay';
+---
+<Layout title="文档与快速开始 — dapu · 打谱" description="为任意本地 Git 仓库导出规划证据、审阅教学计划并构建 dapu 课程，理解课程产物与验证边界。">
+  <section class="page-hero section-grid"><div class="container"><div class="breadcrumb"><a href={sitePath()}>首页</a><span>/</span><span>文档</span></div><p class="eyebrow section-kicker">THE FIELD GUIDE</p><h1>准备好，<em>落下第一子。</em></h1><p class="page-lead">选一个你想读懂的仓库，从导出证据、规划课程，到逐步回放与核对。工具在本地工作，课程可以离线阅读。</p></div></section>
+  <div class="container content-section docs-layout">
+    <aside class="docs-sidebar" aria-label="文档目录"><p>ON THIS PAGE</p><a href="#quickstart">快速开始</a><a href="#artifacts">认识课程产物</a><a href="#verification">理解验证结果</a><a href="#boundaries">源码与教学边界</a><a href="#more">继续探索</a></aside>
+    <div class="docs-content">
+      <section id="quickstart">
+        <h2>为你的仓库，制作一份谱。</h2>
+        <p>需要 <strong>Python 3.11 或更新版本</strong>以及 <strong>Git</strong>。核心本地工具使用 Python 标准库。Git 文件树回放与编程语言无关；当前内置的符号分析和语法检查面向 Python。</p>
+        <h3>1. 获取 dapu</h3><Command command={clone} label="获取项目与检查环境" />
+        <h3>2. 固定目标，导出规划证据</h3><p>将 <code>/path/to/project</code> 替换为目标 Git 仓库的本地路径；在 dapu 根目录运行。<code>HEAD</code> 会解析为固定提交和树，也可换成明确的标签或提交 ID。</p><Command command={evidence} label="导出目标仓库的规划证据" />
+        <h3>3. 组织并审阅教学计划</h3><p>依据 <a href={sourceDocument('COURSE-FORMAT.md')}>课程格式</a>与 <code>build/evidence.json</code> 填写计划。也可以在自己已登录的 Codex 或 Claude Code 中协作起草，再由你审阅后保存为 <code>build/plan.json</code>。</p><p>计划要说明学习目标、里程碑、每步的设计理由与前置依赖；正式代码引用固定快照，临时代码明确退出条件。</p><a class="text-link accent-link" href={sourceDocument('AI-PLANNING.md')}>阅读 AI 辅助规划流程 <Arrow diagonal /></a>
+        <h3>4. 构建并独立验证</h3><Command command={build} label="构建并验证课程" /><aside class="notice">请在同一个终端继续运行，保留上一步的 <code>repo</code> 变量。每次构建使用新的输出目录；已有产物不会被覆盖。目标仓库作为只读输入。</aside>
+        <h3>5. 阅读课程和代码差异</h3><p>打开 <code>build/course/COURSE.md</code>。将下方步骤 ID 替换为课程中的实际值，阅读设计理由、注释和 Git 差异。</p><Command command={show} label="查看指定教学步骤" />
+      </section>
+      <section id="artifacts"><h2>一门课程，由什么组成？</h2><p>课程的源码快照与教学讲解分别保存。整个输出目录可以带到另一台机器离线阅读和验证。</p><div class="table-scroll"><table><thead><tr><th>产物</th><th>用途</th></tr></thead><tbody><tr><td><code>COURSE.md</code></td><td>可直接阅读的课程、里程碑、步骤与验证结果。</td></tr><tr><td><code>course.json</code></td><td>版本化课程清单，包含快照、讲解、注释锚点和证据状态。</td></tr><tr><td><code>plan.json</code></td><td>经校验的教学计划，用来审阅和复现课程路径。</td></tr><tr><td><code>replay.git/</code></td><td>独立的教学 Git 历史，每个步骤对应确定的源码快照。</td></tr><tr><td><code>target.commit</code></td><td>用于核对固定目标提交与目标树的证据。</td></tr></tbody></table></div><Command command={history} label="浏览完整教学历史" /><a class="text-link accent-link" href={sourceDocument('COURSE-FORMAT.md')}>阅读完整课程格式 <Arrow diagonal /></a></section>
+      <section id="verification"><h2>“通过”，具体通过了什么？</h2><p>dapu 将三个目标分开。每项结果都应以具体检查和评估材料为依据，不由一个总的“成功”代替。</p><div class="table-scroll"><table><thead><tr><th>目标</th><th>检查方式</th><th>如何解读</th></tr></thead><tbody><tr><td>源码还原</td><td>独立回放、原码来源、临时代码退出与最终 Git 树。</td><td>以课程的结构检查和回放报告为准。</td></tr><tr><td>运行行为</td><td>当前里程碑的指定检查和所需运行环境。</td><td>未执行的检查标记为未运行。</td></tr><tr><td>理解与独立构建</td><td>解释设计取舍，完成结构相近但需求不同的练习。</td><td>需要另外收集学习者评估。</td></tr></tbody></table></div><p>计划中的检查 ID 不会自动加载模块或执行命令。案例专用检查必须由可信的本地入口显式提供；缺少处理器时显示为未运行。</p></section>
+      <section id="boundaries"><h2>源码与教学内容的边界</h2><p>正式源码以固定目标提交为依据。最终文件树比较涵盖 Git 跟踪的内容字节、原有注释、空白、换行和文件模式。</p><ul><li><strong>教学路径：</strong>为理解和构建而组织，不推断原作者真实的开发顺序。</li><li><strong>教学注释：</strong>使用稳定标识绑定具体步骤、快照和代码位置，保存在目标树之外。</li><li><strong>临时代码：</strong>记录引入理由与退出条件，并在相应步骤恢复正式实现。</li><li><strong>运行边界：</strong>公开命令不执行目标仓库脚本或计划中的任意命令。</li><li><strong>数据边界：</strong>本地命令不自动向外部模型发送代码或保存模型账号凭据。</li></ul></section>
+      <section id="more"><h2>继续探索</h2><p>先理解一条路线，再尝试审阅计划、比较教学顺序，或为新的真实项目设计一份谱。</p><ul><li><a href={sitePath('learn/')}>通过虚构报表工具理解教学路径</a></li><li><a href={sitePath('cases/avatarforever/')}>阅读独立的 AvatarForever 案例</a></li><li><a href={sourceDocument('COURSE-FORMAT.md')}>课程计划、标记与格式参考</a></li><li><a href={`${repository}/tree/main/dapu`}>阅读 dapu 的通用核心实现</a></li><li><a href={sitePath('community/')}>报告问题或参与项目</a></li></ul></section>
+    </div>
+  </div>
+</Layout>

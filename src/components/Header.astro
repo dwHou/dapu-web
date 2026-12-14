@@ -1,0 +1,19 @@
+---
+import Arrow from './Arrow.astro';
+import { repository, sitePath } from '../lib/links';
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
+const items = [{ label: '理念', href: '', home: true }, { label: '教程', href: 'learn/' }, { label: '文档', href: 'docs/' }, { label: '社区', href: 'community/' }];
+const isActive = (href: string) => currentPath === sitePath(href).replace(/\/$/, '') || (href === 'learn/' && currentPath.startsWith(sitePath('cases/')));
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href={sitePath()} aria-label="dapu 打谱，首页">
+      <span class="brand-stones" aria-hidden="true"><i></i><i></i></span>
+      <span>dapu<span class="wordmark-divider">/</span><span class="wordmark-cn">打谱</span></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      {items.map(item => <a href={sitePath(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>)}
+    </nav>
+    <a class="header-github" href={repository} target="_blank" rel="noopener noreferrer">GitHub <Arrow diagonal /></a>
+  </div>
+</header>
