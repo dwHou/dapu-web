@@ -72,7 +72,7 @@ The fictional record-summary tool illustrates the method. AvatarForever remains 
 
 Both approved originals are preserved. A shared SVG template and the language dictionaries generate English and Chinese concept images, selected by page language. The concept diagram follows the learning method; the unchanged replay illustration sits beside the architectural-learning rationale, with a desktop width limit of 760px. A short note explains the Go-inspired name; product copy stays literal.
 
-Decorative overlays briefly connect the board, code and existing light paths when first scrolled into view, then stop. Reduced motion, no JavaScript and unavailable enhancement support keep complete static artwork. No animation dependency or external resource is required. Source files, generated assets and the optional color-edit prompt are documented in [ASSETS.md](ASSETS.md).
+Decorative overlays play a brief guide on first visible entry. On mouse hover, a warm gold frame and slight lift select the image, while distinct paths cycle through six concept steps or the replay illustration's four targets. The concept image keeps its marker, code highlight and step counter synchronized using predecoded local SVG states. Leaving the image, scrolling it offscreen, backgrounding the page or enabling reduced motion stops playback. Touch keeps the initial guide; no JavaScript and unavailable enhancement support keep complete static artwork. No animation dependency or external resource is required. Source files, generated assets and the optional color-edit prompt are documented in [ASSETS.md](ASSETS.md).
 
 ## Dependencies and security
 

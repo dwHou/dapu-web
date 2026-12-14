@@ -6,18 +6,22 @@
 | --- | --- | --- |
 | `public/images/dapu-concept.svg` | `docs/website-assets/banner2.svg` | 保留的原始概念图，用作派生模板的来源与对照。 |
 | `dist/images/dapu-concept.en.svg`、`.zh.svg` | `src/assets/dapu-concept.svg` 及语言字典的 `conceptArtwork` | 构建生成的双语概念图，在产品方法与交互演示之间常显。Redis、编辑器和步骤是概念示意。 |
+| `dist/images/dapu-concept.<locale>.step-1.svg` 至 `.step-5.svg` | 同一共享模板与固定步骤模型 | 悬浮时使用的同步画面；默认语言资源即第 6 步。每步的棋子、代码行、计数和进度一致。 |
 | `public/images/dapu-replay.webp` | `docs/website-assets/打谱0.webp` | 深绿色架构学习区的并排插画，桌面宽度上限 760px；也用于社交分享元数据。 |
 
 图中展示的编辑器不代表已经发布的 VS Code 播放器。图片以 `<img>` 引入，不把 SVG 文件作为 HTML 注入。双语版本使用相同几何，说明、代码注释、步骤状态和口号随页面语言变化，代码标识符保持一致。所有图内翻译在构建前校验，并以 XML 文本转义写入固定模板。
 
 ## 如何维护
 
-- 修改图中文字：编辑 `src/i18n/messages/en.json` 和 `zh.json` 中的 `conceptArtwork`；每个字段是非空单行文本，最长 160 个 UTF-16 代码单元。新增语言必须完整翻译这些字段。
-- 修改图形或排版：编辑 `src/assets/dapu-concept.svg`，保留受支持的文本占位符。构建路由是 `src/pages/images/dapu-concept.[locale].svg.ts`，生成与校验逻辑在 `src/lib/concept-artwork.mjs`。
+- 修改图中文字：编辑 `src/i18n/messages/en.json` 和 `zh.json` 中的 `conceptArtwork`；每个字段是非空单行文本，最长 160 个 UTF-16 代码单元。`editorTitle` 与 `progress` 必须各保留一个单花括号 `{step}` 标记，由生成器替换为当前步骤。新增语言必须完整翻译这些字段。
+- 修改图形或排版：编辑 `src/assets/dapu-concept.svg`，保留受支持的文本占位符。默认资源与 `.step-[step]` 两条构建路由都在 `src/pages/images/`，生成与校验逻辑在 `src/lib/concept-artwork.mjs`。
 - 更新输出：运行 `npm run build`；不直接改 `dist/images/`，不手动维护两份几何不同的语言 SVG。
-- 调整图片位置或覆盖层：编辑 `src/components/Artwork.astro`；样式、光点路径和关键帧在 `src/styles/artwork.css`，单轮播放状态在 `public/scripts/artwork.js`。
+- 调整步骤与路径：编辑 `src/lib/artwork-steps.mjs`。该文件是固定棋子坐标、代码行矩形与多条光路的共同来源；`src/components/Artwork.astro` 生成对应装饰层。
+- 调整选中视觉与关键帧：编辑 `src/styles/artwork.css`。播放、缓存预载和停止规则在 `public/scripts/artwork.js`。
 
-动效只是与底图同 viewBox 的装饰层，图片本体始终完整可见。概念图以棋子、连接箭头和代码行形成短序列；WebP 上的少量光点沿既有光路移动。首次进入视口播放约 3.6 秒，之后静止；离屏或进入后台时结束，不自动重播。减少动态效果、无 JavaScript 或增强功能不可用时保留完整静态画面。装饰层不接收点击或焦点，也不重复朗读。
+动效层与底图共用 viewBox，完整图片始终可读。首次进入视口播放约 3.6 秒；桌面鼠标悬浮时显示温金细框、3px 抬升与加深阴影，进入顺序循环：概念图 1–6 步各约 1.5 秒，WebP 的 1/2/3/N 各约 2 秒，整轮后停顿 0.7 秒。每段有独立路径，抵达对应编号与代码行。悬浮若发生在初次引导中，先完成当前引导再接入循环。
+
+鼠标移出、离屏、进入后台或开启减少动态效果时停止并恢复静态；滚回不会自动重播，重新悬浮可以重新开始。首次悬浮概念图时只预载本站固定步骤资源，解码后使用浏览器缓存切换；预载迟到或失败不会在离开后启动动画。触摸设备保留首次引导，无 JS/不支持增强时显示默认图。稳定外层命中区域防止内部图框抬升造成边缘闪烁。装饰层不接收点击或焦点，也不重复朗读。
 
 在 Chrome 中运行 `tests/browser_check.py` 可检查生成图片的 MIME、文字边界、两种语言资源选择、关键帧对齐、响应式布局和静态降级，步骤见 [README.internal.md](README.internal.md)。
 

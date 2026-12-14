@@ -17,7 +17,7 @@ test('registered language images share geometry and completely translate visible
   assert.equal(withoutText(output[0]), withoutText(output[1]));
   assert.doesNotMatch(output[0].replace(/<!--[\s\S]*?-->/g, ''), /[\u4e00-\u9fff]/u);
   assert.match(output[0], /Step 6 \/ 42/);
-  assert.match(output[1], /当前步骤/);
+  assert.match(output[1], /运行主循环/);
 });
 
 test('XML metacharacters remain text and cannot create active SVG markup', () => {

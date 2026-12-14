@@ -43,7 +43,7 @@
     <circle cx="250" cy="340" r="17" fill="url(#blackStone)"/><text x="250" y="340" dy="0.35em" fill="#fff">5</text>
     <circle cx="250" cy="260" r="17" fill="url(#whiteStone)" stroke="#8a857a"/><text x="250" y="260" dy="0.35em" fill="#111">6</text>
     <!-- 当前一手 -->
-    <circle cx="250" cy="260" r="23" fill="none" stroke="#D9433B" stroke-width="3"/>
+    <circle cx="{{focusX}}" cy="{{focusY}}" r="23" fill="none" stroke="#D9433B" stroke-width="3"/>
     <!-- 下一手：轮到你 -->
     <circle cx="250" cy="420" r="17" fill="none" stroke="#6B4A1E" stroke-width="2" stroke-dasharray="4 4"/>
     <text x="250" y="420" dy="0.35em" fill="#6B4A1E" font-size="14">7?</text>
@@ -63,8 +63,8 @@
   <line x1="500" y1="194" x2="1220" y2="194" stroke="#2C323C"/>
 
   <!-- 当前行高亮 -->
-  <rect x="500" y="376" width="720" height="32" fill="#2B3445"/>
-  <rect x="500" y="376" width="4" height="32" fill="#D9433B"/>
+  <rect x="500" y="{{highlightY}}" width="720" height="32" fill="#2B3445"/>
+  <rect x="500" y="{{highlightY}}" width="4" height="32" fill="#D9433B"/>
 
   <!-- 行号棋子 -->
   <g font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">
@@ -93,12 +93,12 @@
     <text x="930" y="293">{{commentWrite}}</text>
     <text x="930" y="327">{{commentParse}}</text>
     <text x="930" y="361">{{commentServe}}</text>
-    <text x="930" y="395" fill="#E8A09A">{{commentCurrent}}</text>
+    <text x="930" y="395" >{{commentLoop}}</text>
   </g>
 
   <!-- 进度条 -->
   <rect x="530" y="440" width="660" height="8" rx="4" fill="#333B47"/>
-  <rect x="530" y="440" width="94" height="8" rx="4" fill="#E0B15C"/>
+  <rect x="530" y="440" width="{{progressWidth}}" height="8" rx="4" fill="#E0B15C"/>
   <text x="530" y="480" font-family="'JetBrains Mono',Menlo,Consolas,monospace"
         font-size="15" fill="#9AA4B2">{{progress}}</text>
   <text x="1190" y="480" text-anchor="end"

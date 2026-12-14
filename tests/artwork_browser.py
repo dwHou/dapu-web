@@ -37,16 +37,19 @@ def check_alignment(frame: Locator, kind: str) -> None:
     expect(frame.locator('.art-overlay')).to_have_attribute('focusable', 'false')
     assert frame.locator('.art-overlay').evaluate("e => getComputedStyle(e).pointerEvents") == 'none'
     assert frame.locator('.art-overlay [tabindex], .art-overlay a').count() == 0
-    tracer = frame.locator('.concept-tracer' if kind == 'concept' else '.replay-tracer-one')
-    box = tracer.bounding_box()
-    assert box
-    width, height = (1280, 640) if kind == 'concept' else (1672, 941)
-    x = (box['x'] + box['width'] / 2 - image['x']) / image['width'] * width
-    y = (box['y'] + box['height'] / 2 - image['y']) / image['height'] * height
-    if kind == 'concept':
-        assert 448 <= x <= 494 and abs(y - 340) < 2, (x, y)
-    else:
-        assert 340 <= x <= 1036 and 475 <= y <= 540, (x, y)
+    step = frame.get_attribute('data-motion-step')
+    scene = frame.locator(f'[data-artwork-step="{step}"]')
+    expect(scene).to_be_visible()
+    target = scene.locator('.step-target').bounding_box()
+    assert target
+    endpoint = scene.locator('.step-trace').evaluate('''path => {
+        const p = path.getPointAtLength(path.getTotalLength());
+        const point = new DOMPoint(p.x, p.y).matrixTransform(path.getScreenCTM());
+        return {x:point.x, y:point.y};
+    }''')
+    assert target['x'] <= endpoint['x'] <= target['x'] + target['width']
+    assert target['y'] <= endpoint['y'] <= target['y'] + target['height']
+
 
 
 def check_artwork_features(browser: Browser, base: str, output: Path) -> None:
@@ -87,7 +90,7 @@ def check_artwork_features(browser: Browser, base: str, output: Path) -> None:
                 assert not re.search('[\u4e00-\u9fff]', ' '.join(labels))
                 assert 'Step 6 / 42' in labels
             else:
-                assert '# 当前步骤' in labels
+                assert '# 运行主循环' in labels
             assert page.locator('text').evaluate_all('''nodes => nodes.every(e => {
                 const b = e.getBBox();
                 return b.x >= 0 && b.y >= 0 && b.x+b.width <= 1280 && b.y+b.height <= 640;
