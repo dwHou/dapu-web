@@ -27,3 +27,9 @@
 ## 发布状态
 
 独立远端 `https://github.com/dwHou/dapu-web` 已在已登录的 GitHub 会话中创建。公开 API 首次检查 dapu 时返回 `has_pages: false`。源码推送、Pages 设置与线上部署结果需分别确认，不能由本地构建通过推断上线。
+
+### 最终本地位置与远端限制
+
+独立 Git 仓库已迁到 `/Applications/Programming/code/dapu-web`，不再位于核心仓库。完整源码已保存为本地 Git 提交。GitHub 远端已创建，但本次未能推送：HTTPS 终端没有可用的凭据，现有 SSH 连接的主机身份校验未通过。未修改主机信任或降低校验。
+
+可以在已登录的 GitHub Desktop 中添加该本地仓库并 Push origin，随后按 README 在 dapu 仓库启用 Pages 并运行发布工作流。当前没有观察到线上部署成功，不将预期 Pages 地址标为已上线。
