@@ -6,7 +6,19 @@ import re
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import Page, expect, sync_playwright
+
+
+def check_artwork(page: Page) -> None:
+    artwork = page.locator('.approved-art img')
+    expect(artwork).to_have_count(2)
+    for image in artwork.all():
+        expect(image).to_be_visible()
+        assert image.locator('xpath=ancestor::details').count() == 0
+        image.scroll_into_view_if_needed()
+        expect(image).to_have_js_property('complete', True)
+        assert image.evaluate('image => image.naturalWidth > 0')
+        assert image.evaluate('image => Math.abs(image.width / image.height - image.naturalWidth / image.naturalHeight) < 0.02')
 
 
 def main() -> None:
@@ -35,7 +47,7 @@ def main() -> None:
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.on('console', lambda message: errors.append(message.text) if message.type == 'error' else None)
             page.on('response', lambda response: errors.append(f'HTTP {response.status}: {response.url}') if response.status >= 400 else None)
-            page.on('requestfailed', lambda request: errors.append(f'Failed request: {request.url}'))
+            page.on('requestfailed', lambda request: errors.append(f'Failed request: {request.url} ({request.failure}) on {page.url}'))
 
             for width in [1440, 1024, 768, 390, 320]:
                 page.set_viewport_size({'width': width, 'height': 960})
@@ -79,6 +91,8 @@ def main() -> None:
                             expect(tabs.nth(1)).to_be_focused()
                             tabs.nth(1).press('End')
                             expect(tabs.nth(3)).to_be_focused()
+                        if route == '':
+                            check_artwork(page)
                         if width in {1440, 390}:
                             page.evaluate('document.activeElement?.blur(); window.scrollTo(0, 0)')
                             name = route.strip('/').replace('/', '-') or 'home'
@@ -86,15 +100,6 @@ def main() -> None:
                             if route == '':
                                 page.screenshot(path=str(output / f'{code}-home-viewport-{width}.png'))
                         checks += 1
-
-            # Both artwork files remain intact and optional, outside the primary explanation.
-            for code, prefix, html_lang in locales:
-                page.goto(urljoin(args.url, prefix), wait_until='networkidle')
-                page.locator('.brand-details summary').click()
-                for image in page.locator('.brand-art-grid img').all():
-                    image.scroll_into_view_if_needed()
-                    expect(image).to_have_js_property('complete', True)
-                    assert image.evaluate('image => image.naturalWidth > 0')
 
             for target in sorted(targets):
                 response = page.goto(target, wait_until='networkidle')
@@ -104,6 +109,9 @@ def main() -> None:
                 assert parsed.netloc == origin.netloc and parsed.path.startswith(origin.path)
                 if parsed.fragment:
                     assert page.locator(f'[id="{parsed.fragment}"]').count() == 1, target
+                if page.locator('.approved-art').count():
+                    # Finish lazy image checks before navigating to the next target.
+                    check_artwork(page)
 
             # Switching preserves the actual page and its section in both directions.
             for code, prefix, html_lang in locales:
@@ -148,7 +156,7 @@ def main() -> None:
         finally:
             browser.close()
     assert not errors, '\n'.join(errors)
-    print(f'PASS: {checks} locale/viewport/page checks; {len(targets)} internal links and anchors; language/page/fragment switching; localized copy feedback; keyboard preview; optional artwork; no-JS navigation; no console/resource/CSP errors.')
+    print(f'PASS: {checks} locale/viewport/page checks; {len(targets)} internal links and anchors; language/page/fragment switching; localized copy feedback; keyboard preview; both original artworks visible and uncropped; no-JS navigation; no console/resource/CSP errors.')
     print(f'Screenshots: {output}')
 
 

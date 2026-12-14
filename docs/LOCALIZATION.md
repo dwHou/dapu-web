@@ -1,6 +1,6 @@
 # Website content and localization
 
-Dapu is presented as a code-comprehension tool: understand a fixed codebase by studying a sequence of small, source-backed construction steps. English is the default; Simplified Chinese is fully translated. The name and optional artwork retain the brand origin without making Go knowledge a requirement.
+Dapu is presented as a code-comprehension tool: understand a fixed codebase by studying a sequence of small, source-backed construction steps. English is the default; Simplified Chinese is fully translated. Both original artworks are visible in the homepage, alongside localized captions and a brief Go-inspired name explanation. Product headings, controls and instructions stay literal; visitors do not need to read the fixed Chinese text in the artwork to understand the product.
 
 ## Published routes
 

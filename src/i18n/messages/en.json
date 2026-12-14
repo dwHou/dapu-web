@@ -159,12 +159,12 @@
       "cta": "Read the AvatarForever case"
     },
     "brand": {
-      "title": "About the name and artwork",
-      "body": "Dapu (打谱) takes its name from studying a Go game record. It is a small nod to learning through reconstruction; using the product requires no knowledge of the game.",
+      "title": "The idea behind Dapu",
+      "body": "Dapu takes its name from studying Go game records: follow the sequence to understand the decisions, then bring that judgment to your own code.",
       "conceptAlt": "Original Dapu concept artwork connecting numbered changes to a code editor",
-      "conceptCaption": "Original concept artwork · Redis is an illustration, not a supplied course",
+      "conceptCaption": "From the first working piece to the complete system. Concept illustration; Redis is an example, not a supplied course.",
       "replayAlt": "Original Dapu brand illustration showing a transition from tangled code to an ordered explanation",
-      "replayCaption": "Brand illustration · The editor shown is conceptual"
+      "replayCaption": "Learn the decisions behind the code. Concept illustration; the in-editor player is planned."
     },
     "closing": {
       "eyebrow": "BUILD UNDERSTANDING THAT LASTS",
