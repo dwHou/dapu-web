@@ -509,5 +509,21 @@
       "目标 Git 树"
     ],
     "verificationLink": "了解通用验证模型"
+  },
+  "conceptArtwork": {
+    "brandTitle": "打谱",
+    "brandSubtitle": "Dapu · 在构建中理解代码",
+    "headingLine1": "从可验证的起点出发，",
+    "headingLine2": "理解复杂系统如何逐步构建。",
+    "editorTitle": "redis.dapu — 第 6 / 42 步",
+    "commentModel": "# 定义数据结构",
+    "commentRead": "# 加入读取",
+    "commentWrite": "# 加入写入",
+    "commentParse": "# 解析协议",
+    "commentServe": "# 跑通主线",
+    "commentCurrent": "# 当前步骤",
+    "progress": "第 6 / 42 步",
+    "verified": "第 42 步 → 与目标源码一致 ✓",
+    "footer": "像棋手研究棋谱一样，沿着构建顺序理解每次选择。"
   }
 }

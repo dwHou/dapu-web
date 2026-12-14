@@ -70,7 +70,9 @@ The homepage links to Crafting Interpreters, Zero to Hero and Build Your Own X a
 
 The fictional record-summary tool illustrates the method. AvatarForever remains a separate case summary, not the core tool's required target. No full course, target source or model weights are distributed by this site.
 
-Both approved artworks remain unchanged and are always visible in the homepage: the concept diagram follows the learning method, and the replay illustration accompanies the architectural-learning rationale. A short note explains the Go-inspired name; product copy stays literal. Source information and an optional color-edit prompt are in [ASSETS.md](ASSETS.md).
+Both approved originals are preserved. A shared SVG template and the language dictionaries generate English and Chinese concept images, selected by page language. The concept diagram follows the learning method; the unchanged replay illustration sits beside the architectural-learning rationale, with a desktop width limit of 760px. A short note explains the Go-inspired name; product copy stays literal.
+
+Decorative overlays briefly connect the board, code and existing light paths when first scrolled into view, then stop. Reduced motion, no JavaScript and unavailable enhancement support keep complete static artwork. No animation dependency or external resource is required. Source files, generated assets and the optional color-edit prompt are documented in [ASSETS.md](ASSETS.md).
 
 ## Dependencies and security
 

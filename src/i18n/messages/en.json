@@ -509,5 +509,21 @@
       "Target Git tree"
     ],
     "verificationLink": "Understand the generic verification model"
+  },
+  "conceptArtwork": {
+    "brandTitle": "Dapu",
+    "brandSubtitle": "Learn by reconstruction",
+    "headingLine1": "See how a codebase takes shape,",
+    "headingLine2": "one verifiable step at a time.",
+    "editorTitle": "redis.dapu — Step 6 / 42",
+    "commentModel": "# Define the data model",
+    "commentRead": "# Add reads",
+    "commentWrite": "# Add writes",
+    "commentParse": "# Parse the protocol",
+    "commentServe": "# Connect the main path",
+    "commentCurrent": "# The current step",
+    "progress": "Step 6 / 42",
+    "verified": "Step 42 → source diff: identical ✓",
+    "footer": "Like studying a Go game, follow the decisions behind the code."
   }
 }

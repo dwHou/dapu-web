@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { locales, validateRegistry } from '../src/i18n/locales.mjs';
 import { validateMessages } from '../src/i18n/validate.mjs';
+import { validateConceptCopy } from '../src/lib/concept-artwork.mjs';
 
 validateRegistry();
 const directory = new URL('../src/i18n/messages/', import.meta.url);
@@ -13,5 +14,9 @@ const read = code => {
   return JSON.parse(raw);
 };
 const reference = read('en');
-for (const locale of locales) validateMessages(reference, read(locale.code), locale.code);
+for (const locale of locales) {
+  const content = read(locale.code);
+  validateMessages(reference, content, locale.code);
+  validateConceptCopy(content.conceptArtwork);
+}
 console.log(`Validated complete translations: ${locales.map(locale => locale.code).join(', ')}`);

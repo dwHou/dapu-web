@@ -1,0 +1,32 @@
+---
+import { messages } from '../i18n';
+import { conceptImagePath } from '../lib/concept-artwork.mjs';
+import { sitePath } from '../lib/links';
+interface Props { locale: string; kind: 'concept' | 'replay'; }
+const { locale, kind } = Astro.props;
+const t = messages(locale).home.brand;
+const concept = kind === 'concept';
+const src = concept ? conceptImagePath(locale, import.meta.env.BASE_URL) : sitePath('images/dapu-replay.webp');
+---
+<figure class:list={['approved-art', concept ? 'concept-art' : 'learning-art']}>
+  <div class="art-frame" data-artwork-motion={kind} data-motion-state="static">
+    <img src={src} width={concept ? 1280 : 1672} height={concept ? 640 : 941}
+      alt={concept ? t.conceptAlt : t.replayAlt} loading="lazy" decoding="async" />
+    {concept ? (
+      <svg class="art-overlay concept-overlay" viewBox="0 0 1280 640" aria-hidden="true" focusable="false">
+        <circle class="concept-focus" cx="250" cy="260" r="26" />
+        <path class="concept-link" d="M448 340H494" pathLength="1" />
+        <circle class="concept-tracer" r="5" />
+        <rect class="concept-code" x="503" y="377" width="714" height="30" rx="2" />
+      </svg>
+    ) : (
+      <svg class="art-overlay replay-overlay" viewBox="0 0 1672 941" aria-hidden="true" focusable="false">
+        <ellipse class="replay-glow" cx="816" cy="560" rx="110" ry="65" />
+        <circle class="replay-tracer replay-tracer-one" r="5" />
+        <circle class="replay-tracer replay-tracer-two" r="4" />
+        <circle class="replay-tracer replay-tracer-three" r="3" />
+      </svg>
+    )}
+  </div>
+  <figcaption>{concept ? t.conceptCaption : t.replayCaption}</figcaption>
+</figure>

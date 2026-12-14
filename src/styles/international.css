@@ -68,13 +68,6 @@
   .preview-question strong { display: block; margin: 5px 0 0; font-size: 12px; }
   .preview-disclaimer, .no-script-note { font-size: 10px; }
   .section-afterword > span, .section-afterword a { font-size: 12px; }
-  .architecture-section { padding-block: 85px; background: #202722; color: #f5f0e6; }
-  .architecture-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
-  .architecture-grid .eyebrow { color: #cdb487; margin-bottom: 22px; }
-  .architecture-grid h2 { line-height: 1.25; max-width: 510px; }
-  .architecture-prose { padding-top: 31px; color: #c4ccbd; font-size: 15px; }
-  .architecture-prose p { line-height: 1.9; }
-  .architecture-prose p + p { margin-top: 19px; }
   .references-section { background: var(--paper-light); }
   .narrative-intro { max-width: 850px; }
   .narrative-intro > p:last-child { max-width: 800px; font-size: 15px; color: var(--muted); margin-top: 22px; }
@@ -109,16 +102,6 @@
   .compact-case > div:last-child { padding-top: 27px; }
   .compact-case p:not(.eyebrow) { color: var(--muted); font-size: 14px; }
   .compact-case a { margin-top: 20px; }
-  .approved-art img { width: 100%; height: auto; }
-  .approved-art figcaption { font-size: 11px; line-height: 1.7; margin-top: 14px; color: var(--muted); }
-  .concept-art { max-width: 1060px; margin: 64px auto 0; }
-  .concept-art img { border: 1px solid var(--line); background: #f6f1e7; }
-  .learning-art { margin-top: 46px; }
-  .learning-art img { border: 1px solid #bba46c45; }
-  .learning-art figcaption { color: #b9c1b2; }
-  .architecture-name { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-top: 32px; padding-top: 25px; border-top: 1px solid #cdb48740; }
-  .architecture-name h3 { font-size: 21px; line-height: 1.5; color: #e0cba4; }
-  .architecture-name p { font-size: 14px; line-height: 1.9; color: #c4ccbd; max-width: 760px; }
   .start-inner { display: grid; grid-template-columns: 1.35fr 1fr; gap: 50px; }
   .start-inner h2 { line-height: 1.2; }
   .start-inner p:not(.eyebrow) { max-width: 550px; font-size: 14px; line-height: 1.8; }
@@ -166,7 +149,6 @@
     .flow-evidence { margin-inline: 20px; }
     .main-nav { gap: 23px; }
     .header-inner { gap: 20px; }
-    .architecture-grid { gap: 60px; }
     .vision-grid, .compact-case { gap: 55px; }
     .preview-layout { grid-template-columns: 210px 1fr; }
     .reference-card { padding: 25px; }
@@ -193,8 +175,6 @@
     .preview-explanation > p { font-size: 13px; }
     .section-heading { gap: 35px; }
     .section-heading > p { max-width: 270px; font-size: 13px; padding-top: 28px; }
-    .architecture-grid { gap: 40px; }
-    .architecture-grid h2 { font-size: 34px; }
     .reference-grid { gap: 0; }
     .reference-card { padding: 21px; }
     .reference-card h3 { font-size: 22px; }
@@ -263,10 +243,6 @@
     .preview-question strong { font-size: 12px; }
     .preview-disclaimer, .no-script-note { font-size: 10px; }
     .section-afterword > span, .section-afterword a { font-size: 11px; }
-    .architecture-section { padding-block: 54px; }
-    .architecture-grid { grid-template-columns: 1fr; gap: 24px; }
-    .architecture-grid h2 { font-size: 34px; }
-    .architecture-prose { padding-top: 0; font-size: 14px; }
     .narrative-intro > p:last-child { font-size: 14px; margin-top: 21px; }
     .reference-grid { grid-template-columns: 1fr; margin-top: 28px; }
     .reference-card { padding: 25px; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -289,12 +265,6 @@
     .compact-case h2 { font-size: 32px; }
     .compact-case > div:last-child { padding-top: 0; }
     .compact-case p:not(.eyebrow) { font-size: 14px; }
-    .concept-art { margin-top: 36px; }
-    .learning-art { margin-top: 30px; }
-    .approved-art figcaption { font-size: 10px; margin-top: 10px; }
-    .architecture-name { grid-template-columns: 1fr; gap: 10px; margin-top: 24px; padding-top: 20px; }
-    .architecture-name h3 { font-size: 21px; }
-    .architecture-name p { font-size: 13px; }
     .start-inner { display: grid; grid-template-columns: 1fr; gap: 28px; }
     .start-inner h2 { font-size: 36px; }
     .start-inner p:not(.eyebrow) { max-width: none; font-size: 14px; }

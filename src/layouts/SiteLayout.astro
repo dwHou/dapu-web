@@ -6,6 +6,7 @@ import { locales, localeInfo, localizedPath } from '../i18n/locales.mjs';
 import { repository, sitePath } from '../lib/links';
 import '../styles/global.css';
 import '../styles/international.css';
+import '../styles/artwork.css';
 interface Props { locale: string; page: Page; title?: string; description?: string; noindex?: boolean; }
 const { locale, page, noindex = false } = Astro.props;
 const t = messages(locale);
@@ -54,5 +55,6 @@ const socialImage = new URL(sitePath('images/dapu-replay.webp'), Astro.site);
       <div class="container footer-bottom"><span>{t.common.builtOpen}</span><span><a href={`${repository}/blob/main/LICENSE`}>Apache-2.0</a><span class="footer-dot">·</span><a href={href(locale, 'docs')}>{t.common.docs}</a><span class="footer-dot">·</span><a href={href(locale, 'community')}>{t.common.participate}</a></span></div>
     </footer>
     <script is:inline src={sitePath('scripts/site.js')} type="module"></script>
+    {page === 'home' && <script is:inline src={sitePath('scripts/artwork.js')} type="module"></script>}
   </body>
 </html>

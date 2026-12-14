@@ -8,6 +8,8 @@ from urllib.parse import urljoin, urlparse
 
 from playwright.sync_api import Page, expect, sync_playwright
 
+from artwork_browser import check_artwork_features
+
 
 def check_artwork(page: Page) -> None:
     artwork = page.locator('.approved-art img')
@@ -19,6 +21,20 @@ def check_artwork(page: Page) -> None:
         expect(image).to_have_js_property('complete', True)
         assert image.evaluate('image => image.naturalWidth > 0')
         assert image.evaluate('image => Math.abs(image.width / image.height - image.naturalWidth / image.naturalHeight) < 0.02')
+    code = 'zh' if page.locator('html').get_attribute('lang') == 'zh-CN' else 'en'
+    expect(page.locator('.concept-art img')).to_have_attribute('src', re.compile(r'/images/dapu-concept\.' + code + r'\.svg$'))
+    for frame in page.locator('[data-artwork-motion]').all():
+        expect(frame).to_have_attribute('data-motion-state', 'static')
+        assert frame.evaluate('e=>e.getAnimations({subtree:true}).length') == 0
+    width = page.evaluate('innerWidth')
+    copy = page.locator('.architecture-copy').bounding_box()
+    replay = page.locator('.learning-art').bounding_box()
+    assert copy and replay
+    if width == 1440:
+        assert replay['x'] > copy['x'] + copy['width'] and replay['width'] <= 760
+    if width <= 640:
+        assert replay['y'] >= copy['y'] + copy['height']
+
 
 
 def main() -> None:
@@ -143,6 +159,7 @@ def main() -> None:
             no_js = browser.new_context(java_script_enabled=False)
             no_js_page = no_js.new_page()
             no_js_page.goto(args.url, wait_until='networkidle')
+            check_artwork(no_js_page)
             expect(no_js_page.locator('#step-panel-0')).to_be_visible()
             expect(no_js_page.locator('.no-script-note')).to_be_visible()
             no_js_page.locator('.language-menu summary').click()
@@ -153,6 +170,7 @@ def main() -> None:
             assert '/zh/docs/' in no_js_page.url
             no_js.close()
             context.close()
+            check_artwork_features(browser, args.url, output)
         finally:
             browser.close()
     assert not errors, '\n'.join(errors)

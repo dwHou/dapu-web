@@ -1,0 +1,75 @@
+@layer artwork {
+  .approved-art { min-width: 0; }
+  .approved-art img { display: block; width: 100%; height: auto; }
+  .approved-art figcaption { margin-top: 13px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+  .art-frame { position: relative; overflow: hidden; border: 1px solid var(--line); }
+  .concept-art { max-width: 1060px; margin: 58px auto 0; }
+  .concept-art .art-frame { background: #f6f1e7; }
+  .architecture-section { padding-block: 78px; background: #202722; color: #f5f0e6; }
+  .architecture-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); align-items: center; gap: 60px; }
+  .architecture-copy { min-width: 0; }
+  .architecture-copy > .eyebrow { color: #cdb487; margin-bottom: 18px; letter-spacing: .11em; }
+  .architecture-copy h2 { font-size: clamp(32px, 2.8vw, 39px); line-height: 1.22; max-width: 470px; }
+  .architecture-prose { padding-top: 22px; color: #c4ccbd; font-size: 14px; }
+  .architecture-prose p { line-height: 1.85; }
+  .architecture-prose p + p { margin-top: 15px; }
+  .architecture-name { margin-top: 24px; padding-top: 18px; border-top: 1px solid #cdb48740; }
+  .architecture-name h3 { color: #e0cba4; font-size: 19px; line-height: 1.5; }
+  .architecture-name p { margin-top: 8px; color: #bac4b4; font-size: 12px; line-height: 1.85; }
+  .learning-art { width: 100%; max-width: 760px; margin: 0; justify-self: center; }
+  .learning-art .art-frame { border-color: #bba46c45; box-shadow: 0 20px 44px -28px #0009; }
+  .learning-art figcaption { color: #b9c1b2; font-size: 10px; }
+
+  /* A static base image always remains intact beneath this decorative layer. */
+  .art-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+  .art-overlay * { pointer-events: none; }
+  [data-motion-state="playing"] .art-overlay { animation: artwork-cycle 3.6s linear both; }
+  .concept-focus { fill: none; stroke: #b14635; stroke-width: 2; transform-origin: 250px 260px; opacity: 0; }
+  .concept-link { fill: none; stroke: #bc8a32; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  .concept-tracer { fill: #c48b29; offset-path: path('M448 340H494'); opacity: 0; }
+  .concept-code { fill: #edc66d0d; stroke: #e2bb6c; stroke-width: 1.5; opacity: 0; }
+  [data-motion-state="playing"] .concept-focus { animation: concept-marker 3.6s ease-out both; }
+  [data-motion-state="playing"] .concept-link { animation: concept-connection 3.6s ease both; }
+  [data-motion-state="playing"] .concept-tracer { animation: concept-travel 3.6s ease-in-out both; }
+  [data-motion-state="playing"] .concept-code { animation: concept-line 3.6s ease both; }
+  .replay-glow { fill: #f2c76b; filter: blur(16px); opacity: 0; }
+  .replay-tracer { fill: #ffdf95; filter: drop-shadow(0 0 6px #e8b957); opacity: 0; offset-rotate: 0deg; offset-path: path('M340 526C430 502 480 522 564 532S762 536 890 532C965 530 974 492 1036 478'); }
+  [data-motion-state="playing"] .replay-glow { animation: replay-warmth 3.6s ease both; }
+  [data-motion-state="playing"] .replay-tracer { animation: replay-travel 3.6s ease-in-out both; }
+  [data-motion-state="playing"] .replay-tracer-two { animation-name: replay-travel-second; }
+  [data-motion-state="playing"] .replay-tracer-three { animation-name: replay-travel-third; }
+
+  @keyframes artwork-cycle { 0%, 100% { opacity: 0; } 1%, 98% { opacity: 1; } }
+  @keyframes concept-marker { 0% { opacity: 0; transform: scale(.94); } 12%, 23% { opacity: .9; transform: scale(1.08); } 38%, 100% { opacity: 0; transform: scale(1.2); } }
+  @keyframes concept-connection { 0%, 23% { opacity: 0; stroke-dashoffset: 1; } 34%, 52% { opacity: .8; stroke-dashoffset: 0; } 65%, 100% { opacity: 0; stroke-dashoffset: 0; } }
+  @keyframes concept-travel { 0%, 28% { opacity: 0; offset-distance: 0%; } 33% { opacity: 1; } 50% { opacity: 1; offset-distance: 100%; } 56%, 100% { opacity: 0; offset-distance: 100%; } }
+  @keyframes concept-line { 0%, 48% { opacity: 0; } 62%, 78% { opacity: .8; } 100% { opacity: 0; } }
+  @keyframes replay-warmth { 0%, 20%, 100% { opacity: 0; } 46%, 60% { opacity: .16; } }
+  @keyframes replay-travel { 0%, 6% { opacity: 0; offset-distance: 0%; } 15% { opacity: .85; } 76% { opacity: .85; offset-distance: 100%; } 86%, 100% { opacity: 0; offset-distance: 100%; } }
+  @keyframes replay-travel-second { 0%, 15% { opacity: 0; offset-distance: 0%; } 24% { opacity: .65; } 84% { opacity: .65; offset-distance: 100%; } 94%, 100% { opacity: 0; offset-distance: 100%; } }
+  @keyframes replay-travel-third { 0%, 23% { opacity: 0; offset-distance: 0%; } 32% { opacity: .45; } 90% { opacity: .45; offset-distance: 100%; } 100% { opacity: 0; offset-distance: 100%; } }
+
+  @media (max-width: 1100px) {
+    .architecture-grid { grid-template-columns: 1fr; gap: 34px; }
+    .architecture-copy { max-width: 760px; }
+    .architecture-copy h2 { max-width: 650px; }
+    .architecture-prose { max-width: 760px; }
+    .learning-art { max-width: 700px; }
+  }
+  @media (max-width: 640px) {
+    .concept-art { margin-top: 36px; }
+    .architecture-section { padding-block: 52px; }
+    .architecture-grid { gap: 28px; }
+    .architecture-copy h2 { font-size: 33px; }
+    .architecture-prose { font-size: 14px; padding-top: 20px; }
+    .architecture-name { margin-top: 22px; padding-top: 16px; }
+    .architecture-name h3 { font-size: 18px; }
+    .approved-art figcaption { font-size: 10px; margin-top: 10px; }
+    .replay-tracer-three { display: none; }
+    .replay-glow { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .art-overlay, [data-motion-state="playing"] .art-overlay { display: none; animation: none; }
+    .art-overlay * { animation: none !important; }
+  }
+}
